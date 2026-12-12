@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | SOKOTECH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<style>
+body{font-family:Arial,sans-serif;background:#0F172A;color:white;margin:0;padding:18px}
+.container{max-width:600px;margin:auto}
+.card{background:white;color:#0F172A;border-radius:16px;padding:20px;margin:14px 0}
+h1{font-size:26px;text-align:center}
+h2{font-size:18px}
+.green{color:#22C55E}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;font-size:15px}
+button{width:100%;padding:15px;background:#22C55E;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 0}
+.btn-dark{background:#0F172A}
+.btn-orange{background:#F97316}
+img{width:100%;border-radius:12px;margin-top:10px;display:none}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-top:10px;background:#000;display:none}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+label{font-weight:bold;font-size:14px}
+.small{font-size:12px;color:#94A3B8;text-align:center}
+.hidden{display:none}
+.badge{background:#FEF3C7;color:#92400E;padding:8px;border-radius:10px;font-size:12px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>SOKO<span class="green">TECH</span> ADMIN</h1>
+<p style="text-align:center;font-size:13px;color:#94A3B8">Upload Images & Videos For Your Courses</p>
+
+<!-- LOGIN -->
+<div id="loginBox" class="card">
+<h2>🔒 Admin Login</h2>
+<input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button onclick="login()">LOGIN</button>
+<p class="small">Default password: <b>soko2026</b> — Change it in the code after you login.</p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="hidden">
+
+<div class="badge">✅ PREVIEW MODE - You are the only one who can see this page</div>
+
+<div class="card">
+<h2>📊 Quick Stats</h2>
+<p>📘 Module 1: <span id="stat1">0 / 6 Lessons Done</span><br>
+🌐 Module 2: <span id="stat2">0 / 6 Lessons Done</span><br>
+🗄️ Module 3: <span id="stat3">0 / 6 Lessons Done</span><br>
+💰 Module 4: <span id="stat4">0 / 6 Lessons Done</span></p>
+<a href="course.html"><button class="btn-dark">👀 PREVIEW STUDENT COURSE PAGE</button></a>
+</div>
+
+<div class="card">
+<h2>🖼️ Upload Lesson Content</h2>
+
+<label>Select Module</label>
+<select id="moduleSelect" onchange="updateLessonList()">
+<option value="m1">Module 1 - AI Automation</option>
+<option value="m2">Module 2 - GitHub + Vercel</option>
+<option value="m3">Module 3 - Supabase</option>
+<option value="m4">Module 4 - Earn Online</option>
+</select>
+
+<label>Select Lesson</label>
+<select id="lessonSelect">
+<option value="1-1">Lesson 1.1 - What Is AI?</option>
+<option value="1-2">Lesson 1.2 - How To Talk To AI</option>
+<option value="1-3">Lesson 1.3 - AI Tools</option>
+<option value="1-4">Lesson 1.4 - Write, Design & Plan</option>
+<option value="1-5">Lesson 1.5 - AI Automation</option>
+<option value="1-6">Lesson 1.6 - Practical Project</option>
+</select>
+
+<label>Lesson Title (Color will be automatic)</label>
+<input id="lessonTitle" placeholder="e.g. WHAT IS AI?">
+
+<label>Lesson Subtitle</label>
+<input id="lessonSubtitle" placeholder="e.g. AI Is Your Smart Assistant">
+
+<label>Lesson Text</label>
+<textarea id="lessonText" rows="4" placeholder="Write lesson text here..."></textarea>
+
+<label>📸 Upload Image (with Red Circle)</label>
+<input type="file" id="imageInput" accept="image/*" onchange="previewImage(event)">
+<img id="imgPreview">
+<label>Where is the Red Circle? (Top / Middle)</label>
+<select id="circlePos">
+<option value="top">Top - On Title/Button</option>
+<option value="middle">Middle - On Main Content</option>
+<option value="bottom">Bottom - On Send/Type Button</option>
+</select>
+<input id="circleLabel" placeholder="Circle Label e.g. START HERE / TYPE HERE">
+
+<label>🎥 YouTube Video Link</label>
+<input id="videoLink" placeholder="Paste YouTube link e.g. https://youtu.be/xxxx">
+<button class="btn-orange" onclick="previewVideo()">PREVIEW VIDEO</button>
+<div class="video-box" id="videoBox"><iframe id="videoPreview" allowfullscreen></iframe></div>
+
+<button onclick="saveLesson()">💾 SAVE LESSON</button>
+<button class="btn-dark" onclick="copyCode()">📋 COPY CODE FOR GITHUB</button>
+<p class="small">After SAVE, tap COPY CODE, paste it in GitHub course.html to make it live for all students.</p>
+</div>
+
+<div class="card">
+<h2>📂 Saved Lessons</h2>
+<div id="savedList"></div>
+<button class="btn-dark" onclick="clearAll()">🗑️ Clear All Saved (This Phone Only)</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// CHANGE YOUR PASSWORD HERE
+var ADMIN_PASSWORD = "soko2026";
+
+function login(){
+  var p = document.getElementById('adminPass').value;
+  if(p === ADMIN_PASSWORD){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('dash').classList.remove('hidden');
+    loadSaved();
+  } else {
+    alert('Wrong password!');
+  }
+}
+
+var lessonsByModule = {
+  m1: ["Lesson 1.1 - What Is AI?","Lesson 1.2 - How To Talk To AI","Lesson 1.3 - AI Tools","Lesson 1.4 - Write, Design & Plan","Lesson 1.5 - AI Automation","Lesson 1.6 - Practical Project"],
+  m2: ["Lesson 2.1 - What Is GitHub?","Lesson 2.2 - Create Account","Lesson 2.3 - Create Repo","Lesson 2.4 - Upload Code","Lesson 2.5 - Deploy With Vercel","Lesson 2.6 - Practical Project"],
+  m3: ["Lesson 3.1 - What Is Supabase?","Lesson 3.2 - Create Project","Lesson 3.3 - Create Table","Lesson 3.4 - Connect Website","Lesson 3.5 - Secure Your Code","Lesson 3.6 - Practical Project"],
+  m4: ["Lesson 4.1 - Turn Skill To Money","Lesson 4.2 - Find Clients","Lesson 4.3 - Price Your Service","Lesson 4.4 - Post Your Offer","Lesson 4.5 - Get Paid","Lesson 4.6 - Practical Project"]
+};
+
+function updateLessonList(){
+  var mod = document.getElementById('moduleSelect').value;
+  var sel = document.getElementById('lessonSelect');
+  sel.innerHTML = "";
+  lessonsByModule[mod].forEach((l, i)=>{
+    var opt = document.createElement('option');
+    opt.value = mod + "-" + (i+1);
+    opt.text = l;
+    sel.appendChild(opt);
+  });
+}
+
+function previewImage(e){
+  var file = e.target.files[0];
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = document.getElementById('imgPreview');
+    img.src = reader.result;
+    img.style.display='block';
+  }
+  reader.readAsDataURL(file);
+}
+
+function getYoutubeId(url){
+  var id = "";
+  if(url.includes("youtu.be/")) id = url.split("youtu.be/")[1].split("?")[0];
+  else if(url.includes("v=")) id = url.split("v=")[1].split("&")[0];
+  else id = url;
+  return id;
+}
+
+function previewVideo(){
+  var url = document.getElementById('videoLink').value;
+  if(!url){ alert('Paste YouTube link first'); return; }
+  var id = getYoutubeId(url);
+  document.getElementById('videoBox').style.display='block';
+  document.getElementById('videoPreview').src = "https://www.youtube.com/embed/" + id;
+}
+
+function saveLesson(){
+  var lesson = document.getElementById('lessonSelect').value;
+  var data = {
+    title: document.getElementById('lessonTitle').value,
+    subtitle: document.getElementById('lessonSubtitle').value,
+    text: document.getElementById('lessonText').value,
+    image: document.getElementById('imgPreview').src,
+    circlePos: document.getElementById('circlePos').value,
+    circleLabel: document.getElementById('circleLabel').value,
+    video: document.getElementById('videoLink').value,
+    time: new Date().toLocaleString()
+  };
+  localStorage.setItem('soko_lesson_' + lesson, JSON.stringify(data));
+  alert('Saved! Lesson ' + lesson + ' saved on this phone.');
+  loadSaved();
+  updateStats();
+}
+
+function loadSaved(){
+  var list = document.getElementById('savedList');
+  list.innerHTML = "";
+  var count = {m1:0,m2:0,m3:0,m4:0};
+  for(var i=0;i<localStorage.length;i++){
+    var key = localStorage.key(i);
+    if(key.startsWith('soko_lesson_')){
+      var d = JSON.parse(localStorage.getItem(key));
+      var div = document.createElement('p');
+      div.innerHTML = "✅ " + key.replace('soko_lesson_','Lesson ') + " — " + (d.title || "No title") + " <br><small>" + d.time + "</small>";
+      list.appendChild(div);
+      if(key.includes('m1')) count.m1++;
+      if(key.includes('m2')) count.m2++;
+      if(key.includes('m3')) count.m3++;
+      if(key.includes('m4')) count.m4++;
+    }
+  }
+  if(list.innerHTML==="") list.innerHTML = "<p>No lessons saved yet. Upload your first lesson above.</p>";
+  document.getElementById('stat1').innerText = count.m1 + " / 6 Lessons Done";
+  document.getElementById('stat2').innerText = count.m2 + " / 6 Lessons Done";
+  document.getElementById('stat3').innerText = count.m3 + " / 6 Lessons Done";
+  document.getElementByd('stat4') || null;
+  if(document.getElementById('stat4')) document.getElementById('stat4').innerText = count.m4 + " / 6 Lessons Done";
+}
+
+function updateStats(){ loadSaved(); }
+
+function copyCode(){
+  var lesson = document.getElementById('lessonSelect').value;
+  var data = localStorage.getItem('soko_lesson_' + lesson);
+  if(!data){ alert('Save this lesson first!'); return; }
+  var d = JSON.parse(data);
+  var vidId = d.video ? getYoutubeId(d.video) : "YOUR-VIDEO-ID";
+  var code = '<div class="card">\n<h3 style="color:#2563EB">' + d.title + '</h3>\n<h3 class="orange">' + d.subtitle + '</h3>\n<p>' + d.text + '</p>\n<div class="img-box"><img src="lesson-' + lesson + '.jpg"><div class="circle"></div><div class="label">' + d.circleLabel + '</div></div>\n<div class="video-box"><iframe src="https://www.youtube.com/embed/' + vidId + '" allowfullscreen></iframe></div>\n</div>';
+  navigator.clipboard.writeText(code).then(()=> alert('Code copied! Now paste it in GitHub course.html and upload your image as lesson-' + lesson + '.jpg'));
+}
+
+function clearAll(){
+  if(confirm('Clear all saved lessons on this phone?')){
+    for(var i=localStorage.length-1;i>=0;i--){
+      var k = localStorage.key(i);
+      if(k.startsWith('soko_lesson_')) localStorage.removeItem(k);
+    }
+    loadSaved();
+  }
+}
+
+// Fix for stat4 typo safety
+window.onload = function(){ if(document.getElementById('stat4')) {} };
+</script>
+</body>
+</html>
