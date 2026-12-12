@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <style>
-*{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 body{font-family:Arial,sans-serif;background:#F8FAFC;color:#0F172A;margin:0;padding:0}
 .header{background:#0F172A;color:white;text-align:center;padding:18px 15px;position:sticky;top:0;z-index:100}
 .header h1{margin:0;font-size:24px}
@@ -15,6 +14,7 @@ body{font-family:Arial,sans-serif;background:#F8FAFC;color:#0F172A;margin:0;padd
 .orange{color:#F97316}
 .purple{color:#9333EA}
 .container{max-width:700px;margin:auto;padding:18px}
+.preview{background:#FEF3C7;border:2px dashed #F59E0B;padding:12px;border-radius:12px;text-align:center;font-size:13px;font-weight:bold;margin-bottom:10px}
 .card{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
 .module-head{background:#0F172A;color:white;border-radius:16px;padding:20px;margin:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .module-head h2{margin:0;font-size:19px}
@@ -26,21 +26,18 @@ h3{font-size:19px}
 p{line-height:1.7;font-size:15.5px}
 .formula{background:#FFF7ED;border-left:5px solid #F97316;padding:13px;border-radius:10px}
 .task{background:#ECFDF5;border-left:5px solid #22C55E;padding:13px;border-radius:10px}
+.tip{background:#F5F3FF;border-left:5px solid #9333EA;padding:13px;border-radius:10px}
 .img-box{position:relative;text-align:center;margin:14px 0}
-.img-box img{width:100%;border-radius:14px}
+.img-box img{width:100%;border-radius:14px;background:#E2E8F0;min-height:180px}
 .circle{position:absolute;width:70px;height:70px;border:4px solid #EF4444;border-radius:50%;top:25%;left:32%}
 .label{position:absolute;background:#EF4444;color:white;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;top:10%;left:35%}
 .video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin:14px 0;background:#000}
 .video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .btn{display:block;text-align:center;background:#22C55E;color:white;padding:15px;border-radius:12px;font-weight:bold;text-decoration:none;margin:12px 0;border:none;width:100%;font-size:16px;cursor:pointer}
-.lock-box{background:white;border-radius:16px;padding:25px;margin:20px auto;max-width:500px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;-webkit-user-select:text;user-select:text}
-.watermark{position:fixed;bottom:10px;right:10px;background:rgba(0,0,0,0.7);color:white;padding:5px 10px;border-radius:20px;font-size:11px;z-index:999;display:none}
 .footer{text-align:center;color:#94A3B8;font-size:13px;padding:20px}
-@media print{body{display:none}}
 </style>
 </head>
-<body oncontextmenu="return false" oncopy="return false" oncut="return false" onpaste="return false">
+<body>
 
 <div class="header">
 <h1>SOKO<span class="green">TECH</span> AI INSTITUTE</h1>
@@ -48,54 +45,86 @@ input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #
 </div>
 
 <div class="container">
+<div class="preview">⚠️ PREVIEW MODE — Payment link removed for building. Tap PAY to preview course. Will lock back when finished.</div>
 
-<!-- LOCK SCREEN - SHOWS FIRST -->
-<div id="lockScreen" class="lock-box">
-<h2>🔒 Enter Your Access Code</h2>
-<p>You paid ₦5,000 / $3.7. Enter the details from your Paystack receipt to unlock.</p>
-<input id="studentEmail" placeholder="Your Email used for payment">
-<input id="payRef" placeholder="Paystack Reference e.g. T123456789">
-<button class="btn" onclick="unlockCourse()">UNLOCK MY COURSES</button>
-<p style="font-size:12px;color:#64748B">Your code is tied to your email. Do not share it. If you share it, your access will be blocked.</p>
-<p style="font-size:12px">No code? <a href="https://paystack.shop/pay/fx0xq8nwqc">Pay ₦5,000 / $3.7 Here</a></p>
-</div>
+<p>Tap any Module to open it. Tap <b>← BACK</b> to return to list.</p>
 
-<!-- COURSE LIST - HIDDEN UNTIL UNLOCK -->
-<div id="courseArea" style="display:none">
-
-<p>Welcome, <b id="welcomeEmail"></b> 👋<br>Tap any Module to open it. Tap <b>← Back</b> to return to list.</p>
-
-<!-- MODULE 1 -->
+<!-- MODULE 1 - FULL -->
 <div class="module-head" onclick="openModule('m1')">
 <h2>📘 MODULE 1: AI Automation & Utilization</h2><span>›</span>
 </div>
 <div id="m1" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
+
+<div class="card">
+<h2>MODULE 1: <span class="blue">AI AUTOMATION</span> & <span class="orange">UTILIZATION</span></h2>
+<p>Welcome to Module 1. You will learn what AI is, how to talk to AI, and how to use AI to work faster, build projects, and earn money — using only your phone. You do not need a laptop. You do not need experience.</p>
+</div>
+
 <div class="card">
 <h3 style="color:#2563EB">LESSON 1.1: WHAT IS AI?</h3>
 <h3 class="orange">AI Is Your Smart Assistant</h3>
 <p>AI means <b>Artificial Intelligence</b>. It is a computer program that can think, learn, and help you do work like a human.</p>
-<p>Examples: Meta AI on WhatsApp, ChatGPT, Google Assistant, TikTok recommendation.</p>
-<div class="img-box"><img src="lesson-1-1.jpg"><div class="circle"></div><div class="label">START HERE</div></div>
+<p>Examples you already use: <b>Meta AI on WhatsApp, ChatGPT, Google Assistant, TikTok recommendation.</b></p>
+<div class="tip"><b>💡 Key Rule:</b> AI does not replace you. AI helps you work faster. If you give it clear instructions, it gives you good work.</div>
+<div class="img-box"><img src="lesson-1-1.jpg" alt="Lesson 1.1 Image"><div class="circle"></div><div class="label">START HERE</div></div>
+<p style="text-align:center;font-size:12px;color:#64748B">Image: Red circle shows where to tap Meta AI on WhatsApp.</p>
 <div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-1-1" allowfullscreen></iframe></div>
+<p style="text-align:center;font-size:13px">🎥 Watch Lesson 1.1 Video</p>
 </div>
+
 <div class="card">
 <h3 style="color:#2563EB">LESSON 1.2: HOW TO TALK TO AI</h3>
 <h3 class="orange">Good Prompt = Good Answer</h3>
-<p>A Prompt is the instruction you give to AI.</p>
-<div class="formula"><b>GOOD PROMPT FORMULA:</b><br>1. WHO<br>2. WHAT<br>3. WHO FOR<br>4. HOW<br>5. ACTION</div>
-<div class="img-box"><img src="lesson-1-2.jpg"><div class="circle"></div><div class="label">TYPE HERE</div></div>
-<div class="task"><b>✅ TASK:</b> Open Meta AI. Ask: "Act as a business coach. Give me 5 business ideas I can start in Nigeria with only my phone and ₦0 capital."</div>
+<p>A <b>Prompt</b> is the instruction you give to AI.</p>
+<p><b>Bad Prompt:</b> "Write something about business"<br><b>Good Prompt:</b> "Write a 3-paragraph Instagram caption for a fashion business in Ilorin, for young women, in simple English, with a call to action to WhatsApp me."</p>
+<div class="formula"><b>GOOD PROMPT FORMULA:</b><br>1. WHO - Who are you?<br>2. WHAT - What do you want?<br>3. WHO FOR - Who is it for?<br>4. HOW - How should it sound?<br>5. ACTION - What should happen next?</div>
+<div class="img-box"><img src="lesson-1-2.jpg" alt="Lesson 1.2 Image"><div class="circle"></div><div class="label">TYPE HERE</div></div>
+<div class="task"><b>✅ PRACTICAL TASK:</b><br>Open Meta AI or ChatGPT. Copy this: <i>"Act as a business coach. Give me 5 business ideas I can start in Nigeria with only my phone and ₦0 capital. Explain each in 2 sentences."</i></div>
 <div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-1-2" allowfullscreen></iframe></div>
 </div>
+
 <div class="card">
-<h3 style="color:#2563EB">LESSON 1.3 - 1.6</h3>
-<p>Tools, Design, Automation, Practical Project — same style: text + image with red circle + video.</p>
+<h3 style="color:#2563EB">LESSON 1.3: AI TOOLS YOU MUST KNOW</h3>
+<h3 class="purple">You Don't Need 100 Tools. You Need These 5.</h3>
+<p><b>1. Meta AI / ChatGPT</b> - For writing, ideas, plans<br><b>2. Canva AI</b> - For design, flyers, logos<br><b>3. CapCut AI</b> - For video, TikTok/Reels<br><b>4. Google Gemini</b> - For research<br><b>5. Notion AI</b> - For organizing</p>
+<p>Rule: Learn ONE tool well before you jump to the next.</p>
+<div class="img-box"><img src="lesson-1-3.jpg" alt="Lesson 1.3 Image"><div class="circle"></div><div class="label">5 TOOLS</div></div>
 <div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-1-3" allowfullscreen></iframe></div>
 </div>
+
 <div class="card">
-<h3>✅ MODULE 1 PRACTICAL</h3>
-<p>Build your business with AI in 30 mins: Name → Bio → Canva Flyer → 3 Captions → Post & Tag @sokotech</p>
+<h3 style="color:#2563EB">LESSON 1.4: USE AI TO WRITE, DESIGN & PLAN</h3>
+<h3 class="orange">Write - Design - Plan</h3>
+<p><b>WRITE:</b> Captions, WhatsApp messages, CV, product descriptions<br><b>DESIGN:</b> Go to Canva, type "Create a flyer for a baking business"<br><b>PLAN:</b> Ask AI: "Create a 7-day content plan for my hair business on TikTok. Give me 1 idea per day."</p>
+<div class="img-box"><img src="lesson-1-4.jpg" alt="Lesson 1.4 Image"><div class="circle"></div><div class="label">CLICK HERE</div></div>
+<div class="task"><b>✅ TASK:</b> Use AI to create: 1. A name for your business 2. A one-line bio for Instagram 3. A flyer idea</div>
+<div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-1-4" allowfullscreen></iframe></div>
+</div>
+
+<div class="card">
+<h3 style="color:#2563EB">LESSON 1.5: AI AUTOMATION</h3>
+<h3 class="purple">Make AI Work While You Sleep</h3>
+<p>Automation means: You set it once, and it keeps working without you.</p>
+<p>Examples: WhatsApp Auto Reply, Canva Schedule, Google Calendar Reminder.</p>
+<p>Start with: WhatsApp Business Auto Reply + Canva Schedule. Later in Module 2 and 3, you will learn advanced automation with GitHub, Vercel and Supabase.</p>
+<div class="img-box"><img src="lesson-1-5.jpg" alt="Lesson 1.5 Image"><div class="circle"></div><div class="label">TURN ON</div></div>
+<div class="task"><b>✅ TASK:</b> Turn ON WhatsApp Business Auto Reply today with your price list.</div>
+<div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-1-5" allowfullscreen></iframe></div>
+</div>
+
+<div class="card">
+<h3 style="color:#2563EB">LESSON 1.6: PRACTICAL PROJECT</h3>
+<h3 class="orange">Build Your First Business With AI In 30 Minutes</h3>
+<p>Step 1: Ask AI for a business name<br>Step 2: Ask AI to write your Instagram bio<br>Step 3: Go to Canva and design a flyer<br>Step 4: Ask AI to write 3 captions<br>Step 5: Post it on WhatsApp Status / Instagram</p>
+<p>Take a screenshot of your flyer and tag <b>@sokotech</b></p>
+<div class="img-box"><img src="lesson-1-6.jpg" alt="Lesson 1.6 Image"><div class="circle"></div><div class="label">YOUR FLYER</div></div>
+<div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-1-6" allowfullscreen></iframe></div>
+</div>
+
+<div class="card">
+<h3>✅ MODULE 1 CHECKLIST</h3>
+<p>[ ] I can explain AI in my own words<br>[ ] I can write a good prompt<br>[ ] I know 5 AI tools<br>[ ] I have created business name, bio and flyer<br>[ ] I have completed my project</p>
 <button class="btn" onclick="markDone('m1')">I FINISHED MODULE 1 ✓</button>
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
 </div>
@@ -107,13 +136,7 @@ input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #
 </div>
 <div id="m2" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.1: WHAT IS GITHUB?</h3>
-<p>GitHub is where your website code lives. Vercel is what makes it live on the internet.</p>
-<div class="img-box"><img src="lesson-2-1.jpg"><div class="circle"></div><div class="label">CREATE REPO</div></div>
-<div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-2-1" allowfullscreen></iframe></div>
-</div>
-<div class="card"><h3>✅ MODULE 2 PRACTICAL</h3><p>Build and publish your first website with your phone.</p><button class="btn" onclick="markDone('m2')">I FINISHED MODULE 2 ✓</button><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
+<div class="card"><h3>MODULE 2 COMING NEXT</h3><p>We will build this next after you approve Module 1.</p><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
 </div>
 
 <!-- MODULE 3 -->
@@ -122,13 +145,7 @@ input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #
 </div>
 <div id="m3" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.1: WHAT IS SUPABASE?</h3>
-<p>Supabase is your database. It stores your students, payments, and accounts safely.</p>
-<div class="img-box"><img src="lesson-3-1.jpg"><div class="circle"></div><div class="label">CREATE PROJECT</div></div>
-<div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-3-1" allowfullscreen></iframe></div>
-</div>
-<div class="card"><h3>✅ MODULE 3 PRACTICAL</h3><p>Connect your website to Supabase and save a student account.</p><button class="btn" onclick="markDone('m3')">I FINISHED MODULE 3 ✓</button><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
+<div class="card"><h3>MODULE 3 COMING NEXT</h3><p>We will build this after Module 2.</p><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
 </div>
 
 <!-- MODULE 4 -->
@@ -137,62 +154,18 @@ input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #
 </div>
 <div id="m4" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.1: TURN SKILL TO MONEY</h3>
-<p>Offer 3 services: AI flyer design, Website building, WhatsApp automation setup. Price them ₦5,000 - ₦50,000.</p>
-<div class="img-box"><img src="lesson-4-1.jpg"><div class="circle"></div><div class="label">POST THIS</div></div>
-<div class="video-box"><iframe src="https://www.youtube.com/embed/YOUR-VIDEO-ID-4-1" allowfullscreen></iframe></div>
-</div>
-<div class="card"><h3>✅ MODULE 4 PRACTICAL</h3><p>Post your first paid offer and get your first client.</p><button class="btn" onclick="markDone('m4')">I FINISHED MODULE 4 ✓</button><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
+<div class="card"><h3>MODULE 4 COMING NEXT</h3><p>We will build this after Module 3.</p><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
 </div>
 
 </div>
-</div>
 
-<div id="watermark" class="watermark"></div>
-
-<div class="footer"><p>© 2026 SOKOTECH AI INSTITUTE • Protected Content • Do Not Share</p></div>
+<div class="footer"><p>© 2026 SOKOTECH AI INSTITUTE • PREVIEW MODE</p></div>
 
 <script>
-// ANTI-COPY + ANTI-SHARE
-document.addEventListener('keydown', function(e){
-  if((e.ctrlKey && (e.key==='c' || e.key==='u' || e.key==='s' || e.key==='p')) || e.key==='PrintScreen'){
-    e.preventDefault(); alert('This content is protected. Do not copy or share.');
-  }
-});
-document.addEventListener('contextmenu', e => e.preventDefault());
-
-// UNLOCK WITH EMAIL + PAYSTACK REFERENCE
-function unlockCourse(){
-  var email = document.getElementById('studentEmail').value.trim();
-  var ref = document.getElementById('payRef').value.trim();
-  if(email.length < 5 || ref.length < 5){
-    alert('Enter your Email and your Paystack Reference from your receipt.');
-    return;
-  }
-  // Save for this device - student can revisit, but link alone without code does nothing
-  localStorage.setItem('soko_email', email);
-  localStorage.setItem('soko_ref', ref);
-  showCourse(email);
-}
-function showCourse(email){
-  document.getElementById('lockScreen').style.display='none';
-  document.getElementById('courseArea').style.display='block';
-  document.getElementById('welcomeEmail').innerText = email;
-  var wm = document.getElementById('watermark');
-  wm.style.display='block';
-  wm.innerText = 'Licensed to: ' + email + ' • SOKOTECH';
-}
-// Auto-login if same device revisits
-var savedEmail = localStorage.getItem('soko_email');
-if(savedEmail){ showCourse(savedEmail); }
-
-// OPEN / CLOSE MODULES - ONE PAGE LOGIC
 function openModule(id){
   closeAll();
   document.getElementById(id).classList.add('active');
   document.getElementById(id).scrollIntoView({behavior:'smooth'});
-  // Hide other module heads so it feels like a new page
   var heads = document.querySelectorAll('.module-head');
   heads.forEach(h => h.style.display='none');
 }
@@ -204,7 +177,7 @@ function closeAll(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function markDone(id){
-  alert('Well done! Module completed. Tap ← BACK to choose next module.');
+  alert('Well done! Module completed. Tap BACK to choose next module.');
   closeAll();
 }
 </script>
