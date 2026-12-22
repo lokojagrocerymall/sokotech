@@ -44,6 +44,10 @@ p{line-height:1.7;font-size:15.5px}
 .cert .sign{margin-top:26px;display:flex;justify-content:space-between;text-align:center;font-size:13px}
 .cert .sign div{border-top:2px solid #0F172A;padding-top:6px;width:45%}
 .cert input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;margin:8px 0}
+.sig-pad{border:2px dashed #94A3B8;border-radius:12px;background:#FFFBEB;width:100%;height:120px;touch-action:none;display:block}
+.sig-label{font-size:13px;font-weight:bold;margin:10px 0 6px 0}
+.sig-btns{display:flex;gap:8px}
+.sig-btns button{flex:1;padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
 @media print{
   body *{visibility:hidden}
   #certPrint, #certPrint *{visibility:visible}
@@ -391,6 +395,17 @@ p{line-height:1.7;font-size:15.5px}
 <h3>🏆 GET YOUR CERTIFICATE</h3>
 <p style="font-size:14px">Your name from registration will appear automatically. If name is empty, type it below.</p>
 <input id="certNameInput" placeholder="Your Full Name For Certificate">
+
+<p class="sig-label">✍️ 1. STUDENT - Sign here with your finger:</p>
+<canvas id="studentPad" class="sig-pad"></canvas>
+<div class="sig-btns"><button onclick="clearPad('studentPad')">Clear</button><button onclick="saveStudentSig()" style="background:#22C55E;color:white">Save My Signature</button></div>
+
+<p class="sig-label">✍️ 2. FOUNDER - Sign once, it will save for all students:</p>
+<canvas id="founderPad" class="sig-pad"></canvas>
+<div class="sig-btns"><button onclick="clearPad('founderPad')">Clear</button><button onclick="saveFounderSig()" style="background:#0F172A;color:white">Save Founder Signature</button></div>
+<p id="founderSavedMsg" style="font-size:12px;color:#16A34A;font-weight:bold"></p>
+<p id="founderCodeBox" style="font-size:11px;word-break:break-all;background:#F1F5F9;padding:8px;border-radius:8px;display:none"></p>
+
 <button class="btn-gold" onclick="generateCertificate()">🎓 GENERATE MY CERTIFICATE</button>
 
 <div id="certWrap" class="cert-wrap">
@@ -403,13 +418,14 @@ p{line-height:1.7;font-size:15.5px}
 <p class="course">AI Automation & Utilization Training<br>Modules 1 - 4: AI Automation • Build Website With GitHub + Vercel • Supabase Database • How To Earn Online With AI</p>
 <p style="font-size:14px">Learn AI. Build. Earn.</p>
 <div class="date"><span id="certDate"></span><br><span id="certId"></span></div>
-<div class="sign">
-<div><b id="certSignName">Student</b><br>Student Signature</div>
-<div><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div>
+<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">
+<div style="text-align:center;flex:1"><img id="certStudentSigImg" style="max-width:100%;height:60px;display:none"><div style="border-top:2px solid #0F172A;padding-top:6px;font-size:13px"><b id="certSignName">Student</b><br>Student Signature</div></div>
+<div style="text-align:center;flex:1"><img id="certFounderSigImg" style="max-width:100%;height:60px;display:none"><div style="border-top:2px solid #0F172A;padding-top:6px;font-size:13px"><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div></div>
 </div>
 </div>
 <button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
-<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF / PRINT → In print page, choose Destination: <b>Save as PDF</b> → Save. Then you can print it later.</p>
+<button class="btn-gold no-print" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE (If PDF fails)</button>
+<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF / PRINT → In print page, choose Destination: <b>Save as PDF</b> → Save. If PDF fails, tap SAVE AS IMAGE → It downloads a picture you can print at any business centre.</p>
 </div>
 </div>
 <!-- END CERTIFICATE -->
@@ -420,10 +436,34 @@ p{line-height:1.7;font-size:15.5px}
 
 </div>
 <div class="footer"><p>© 2026 SOKOTECH AI INSTITUTE • PREVIEW MODE</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+var FOUNDER_SIG = "";
 function openModule(id){ closeAll(); document.getElementById(id).classList.add('active'); document.getElementById(id).scrollIntoView({behavior:'smooth'}); var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='none'); }
 function closeAll(){ var contents=document.querySelectorAll('.module-content'); contents.forEach(c=>c.classList.remove('active')); var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='flex'); window.scrollTo({top:0,behavior:'smooth'}); }
 function markDone(id){ alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(); }
+function setupPad(id){
+  var c=document.getElementById(id); if(!c) return; var ctx=c.getContext('2d');
+  function resize(){ var r=c.getBoundingClientRect(); c.width=r.width; c.height=120; ctx.strokeStyle='#0F172A'; ctx.lineWidth=2; ctx.lineCap='round'; }
+  resize();
+  var drawing=false, last=null;
+  function pos(e){ var r=c.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left, y:t.clientY-r.top}; }
+  c.addEventListener('touchstart',function(e){ e.preventDefault(); drawing=true; last=pos(e); });
+  c.addEventListener('touchmove',function(e){ e.preventDefault(); if(!drawing) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  c.addEventListener('touchend',function(){ drawing=false; });
+  c.addEventListener('mousedown',function(e){ drawing=true; last=pos(e); });
+  c.addEventListener('mousemove',function(e){ if(!drawing) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  c.addEventListener('mouseup',function(){ drawing=false; });
+}
+function clearPad(id){ var c=document.getElementById(id); c.getContext('2d').clearRect(0,0,c.width,c.height); }
+function saveStudentSig(){ var d=document.getElementById('studentPad').toDataURL(); localStorage.setItem('sokotech_student_sig', d); alert('✅ Your signature saved! Now tap GENERATE MY CERTIFICATE'); }
+function saveFounderSig(){
+  var d=document.getElementById('founderPad').toDataURL();
+  localStorage.setItem('sokotech_founder_sig', d);
+  document.getElementById('founderSavedMsg').innerText='✅ Founder signature saved on THIS phone. To make it show on ALL student phones, copy the code below and paste it into FOUNDER_SIG in course.html:';
+  var box=document.getElementById('founderCodeBox'); box.style.display='block'; box.innerText=d;
+  alert('✅ Founder signature saved on this phone. Copy the code shown below and paste it into FOUNDER_SIG in the file so all students see it.');
+}
 function generateCertificate(){
   var savedName = localStorage.getItem('sokotech_name') || '';
   var inputName = document.getElementById('certNameInput').value.trim();
@@ -437,13 +477,25 @@ function generateCertificate(){
   document.getElementById('certDate').innerText = 'Date: ' + dateStr;
   var id = 'SOKO-' + Math.floor(1000 + Math.random()*9000) + '-' + today.getFullYear();
   document.getElementById('certId').innerText = 'Certificate ID: ' + id;
+  var sSig = localStorage.getItem('sokotech_student_sig');
+  if(sSig){ var im=document.getElementById('certStudentSigImg'); im.src=sSig; im.style.display='block'; }
+  var fSig = FOUNDER_SIG || localStorage.getItem('sokotech_founder_sig');
+  if(fSig){ var fm=document.getElementById('certFounderSigImg'); fm.src=fSig; fm.style.display='block'; }
+  else { alert('Note: Founder signature not saved yet. Founder should sign once above and tap Save Founder Signature, then paste the code into FOUNDER_SIG.'); }
   document.getElementById('certWrap').style.display = 'block';
   document.getElementById('certWrap').scrollIntoView({behavior:'smooth'});
 }
 function printCertificate(){ window.print(); }
+function downloadCertImage(){
+  html2canvas(document.getElementById('certPrint')).then(function(canvas){
+    var a=document.createElement('a'); a.download='SOKOTECH-Certificate.png'; a.href=canvas.toDataURL(); a.click();
+  });
+}
 window.onload = function(){
+  setupPad('studentPad'); setupPad('founderPad');
   var saved = localStorage.getItem('sokotech_name');
   if(saved){ document.getElementById('certNameInput').value = saved; }
+  if(FOUNDER_SIG || localStorage.getItem('sokotech_founder_sig')){ document.getElementById('founderSavedMsg').innerText='✅ Founder signature already saved.'; }
 }
 </script>
 </body>
