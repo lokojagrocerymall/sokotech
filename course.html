@@ -43,8 +43,9 @@ p{line-height:1.7;font-size:15.5px}
 .cert .for{font-size:14px;color:#64748B;margin-top:14px}
 .cert .course{font-size:16px;font-weight:bold;margin:10px 0}
 .cert .date{font-size:13px;color:#64748B;margin-top:14px}
-.cert .sign{margin-top:26px;display:flex;justify-content:space-between;text-align:center;font-size:13px}
-.cert .sign div{border-top:2px solid #0F172A;padding-top:6px;width:45%}
+.cert .sign-center{margin-top:28px;text-align:center}
+.cert .sign-center img{max-width:180px;max-height:70px;display:block;margin:0 auto 4px auto}
+.cert .sign-center .line{width:220px;border-top:2px solid #0F172A;margin:6px auto 0 auto;padding-top:6px;font-size:13px}
 .lock-box{background:#FEF3C7;border:2px solid #F59E0B;padding:14px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
 .lock-box span{font-size:22px;color:#92400E}
 .signup-input{width:100%;padding:14px;border:2px solid #E2E8F0;border-radius:12px;box-sizing:border-box;margin:8px 0;font-size:16px}
@@ -420,7 +421,7 @@ p{line-height:1.7;font-size:15.5px}
 <p><b>🎓 CONGRATULATIONS! You finished SOKOTECH AI INSTITUTE!</b><br>You can now: Use AI, Build Websites, Save Data, And Earn Online — with only your phone.</p>
 <button class="btn" onclick="markDone('m4')">I FINISHED THE COURSE 🎓</button>
 
-<!-- CERTIFICATE - AUTO GENERATED WHEN MODULE 4 COMPLETED, NAME LOCKED FROM SIGNUP -->
+<!-- CERTIFICATE - AUTO GENERATED, FOUNDER SIGNATURE ONLY, CENTERED -->
 <div style="margin-top:20px;border-top:2px dashed #E2E8F0;padding-top:16px">
 <h3>🏆 YOUR CERTIFICATE IS READY</h3>
 <p style="font-size:14px">Certificate name is locked from your signup. It cannot be changed.</p>
@@ -436,9 +437,9 @@ p{line-height:1.7;font-size:15.5px}
 <p class="course">AI Automation & Utilization Training<br>Modules 1 - 4: AI Automation • Build Website With GitHub + Vercel • Supabase Database • How To Earn Online With AI</p>
 <p style="font-size:14px">Learn AI. Build. Earn.</p>
 <div class="date"><span id="certDate"></span><br><span id="certId"></span></div>
-<div class="sign">
-<div><b id="certSignName">Student</b><br>Student Name</div>
-<div><img id="founderSigImg" src="founder-signature.png" alt="" style="max-width:130px;max-height:55px;display:block;margin:0 auto 2px auto" onerror="this.style.display='none'"><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div>
+<div class="sign-center">
+<img src="founder-signature.png" alt="" onerror="this.style.display='none'">
+<div class="line"><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div>
 </div>
 </div>
 <button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
@@ -544,7 +545,6 @@ function generateCertificate(){
   var name = localStorage.getItem('sokotech_name') || '';
   if(!name){ alert('Please sign up first. Certificate name comes only from signup.'); return; }
   document.getElementById('certName').innerText = name;
-  document.getElementById('certSignName').innerText = name;
   var today = new Date();
   var dateStr = today.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
   document.getElementById('certDate').innerText = 'Date: ' + dateStr;
