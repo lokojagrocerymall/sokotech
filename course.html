@@ -45,7 +45,6 @@ p{line-height:1.7;font-size:15.5px}
 .cert .date{font-size:13px;color:#64748B;margin-top:14px}
 .cert .sign{margin-top:26px;display:flex;justify-content:space-between;text-align:center;font-size:13px}
 .cert .sign div{border-top:2px solid #0F172A;padding-top:6px;width:45%}
-.cert input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;margin:8px 0}
 .lock-box{background:#FEF3C7;border:2px solid #F59E0B;padding:14px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
 .lock-box span{font-size:22px;color:#92400E}
 @media print{
@@ -391,11 +390,11 @@ p{line-height:1.7;font-size:15.5px}
 <p><b>🎓 CONGRATULATIONS! You finished SOKOTECH AI INSTITUTE!</b><br>You can now: Use AI, Build Websites, Save Data, And Earn Online — with only your phone.</p>
 <button class="btn" onclick="markDone('m4')">I FINISHED THE COURSE 🎓</button>
 
-<!-- CERTIFICATE SECTION - NO SIGNATURE -->
+<!-- CERTIFICATE SECTION - NAME LOCKED FROM SIGNUP, FOUNDER SIGNATURE EMBEDDED -->
 <div style="margin-top:20px;border-top:2px dashed #E2E8F0;padding-top:16px">
 <h3>🏆 GET YOUR CERTIFICATE</h3>
-<p style="font-size:14px">Your name from registration will appear automatically. If name is empty, type it below.</p>
-<input id="certNameInput" placeholder="Your Full Name For Certificate">
+<p style="font-size:14px">Your certificate name is <b>locked</b> from your signup. It cannot be changed or edited. This stops piracy.</p>
+<p style="font-size:14px">Certificate for: <b id="lockedNameDisplay">Loading...</b></p>
 <button class="btn-gold" onclick="generateCertificate()">🎓 GENERATE MY CERTIFICATE</button>
 
 <div id="certWrap" class="cert-wrap">
@@ -410,12 +409,12 @@ p{line-height:1.7;font-size:15.5px}
 <div class="date"><span id="certDate"></span><br><span id="certId"></span></div>
 <div class="sign">
 <div><b id="certSignName">Student</b><br>Student Name</div>
-<div><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized</div>
+<div><img id="founderSigImg" src="founder-signature.png" alt="" style="max-width:130px;max-height:55px;display:block;margin:0 auto 2px auto" onerror="this.style.display='none'"><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div>
 </div>
 </div>
 <button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
 <button class="btn-gold no-print" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE (If PDF fails)</button>
-<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF / PRINT → In print page, choose Destination: <b>Save as PDF</b> → Save. If PDF fails, tap SAVE AS IMAGE → It downloads a picture you can print at any business centre.</p>
+<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF / PRINT → In print page, choose Destination: <b>Save as PDF</b> → Save. If PDF fails, tap SAVE AS IMAGE.</p>
 </div>
 </div>
 <!-- END CERTIFICATE -->
@@ -479,12 +478,12 @@ function markDone(id){
   if(id==='m1' && m1Locked){ alert('⏳ Finish your 15 minutes focus time first. Remaining: ' + document.getElementById('m1Timer').innerText); return; }
   alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(true);
 }
+function getLockedName(){
+  return localStorage.getItem('sokotech_name') || localStorage.getItem('sokotech_signup_name') || localStorage.getItem('student_name') || '';
+}
 function generateCertificate(){
-  var savedName = localStorage.getItem('sokotech_name') || '';
-  var inputName = document.getElementById('certNameInput').value.trim();
-  var name = inputName || savedName;
-  if(!name){ alert('Please type your full name for certificate'); return; }
-  localStorage.setItem('sokotech_name', name);
+  var name = getLockedName();
+  if(!name){ alert('No signup name found. Please Sign In with your registered account first. Your certificate name comes only from signup and cannot be typed here.'); return; }
   document.getElementById('certName').innerText = name;
   document.getElementById('certSignName').innerText = name;
   var today = new Date();
@@ -502,8 +501,9 @@ function downloadCertImage(){
   });
 }
 window.onload = function(){
-  var saved = localStorage.getItem('sokotech_name');
-  if(saved){ document.getElementById('certNameInput').value = saved; }
+  var name = getLockedName();
+  var disp=document.getElementById('lockedNameDisplay');
+  if(disp){ disp.innerText = name ? name : 'Not signed in - please Sign In'; }
   var savedStart = localStorage.getItem('sokotech_m1_start');
   if(savedStart && !localStorage.getItem('sokotech_m1_done')){
     var remain = parseInt(savedStart) - Date.now();
