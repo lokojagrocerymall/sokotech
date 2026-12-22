@@ -47,6 +47,9 @@ p{line-height:1.7;font-size:15.5px}
 .cert .sign div{border-top:2px solid #0F172A;padding-top:6px;width:45%}
 .lock-box{background:#FEF3C7;border:2px solid #F59E0B;padding:14px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
 .lock-box span{font-size:22px;color:#92400E}
+.signup-input{width:100%;padding:14px;border:2px solid #E2E8F0;border-radius:12px;box-sizing:border-box;margin:8px 0;font-size:16px}
+.signup-note{font-size:13px;color:#DC2626;font-weight:bold;margin:2px 0 10px 0}
+.signup-label{font-size:14px;font-weight:bold;margin-top:10px}
 @media print{
   body *{visibility:hidden}
   #certPrint, #certPrint *{visibility:visible}
@@ -64,6 +67,33 @@ p{line-height:1.7;font-size:15.5px}
 
 <div class="container">
 <div class="preview">⚠️ PREVIEW MODE — Payment link removed for building. Tap PAY to preview course. Will lock back when finished.</div>
+
+<!-- SIGNUP GATE - SHOWS ONCE, NEVER AGAIN -->
+<div id="signupGate" class="card" style="text-align:left">
+<h2 style="text-align:center">👋 Welcome! Create Your Student Account</h2>
+<p style="text-align:center;font-size:14px">Sign up once to unlock your course. Your details can never be changed after signup.</p>
+
+<p class="signup-label">Full Name *</p>
+<input id="suName" class="signup-input" placeholder="e.g. Aisha Bello">
+<p class="signup-note">⚠️ Only put your names as you want it in your certificate.</p>
+
+<p class="signup-label">WhatsApp Number *</p>
+<input id="suWhatsapp" class="signup-input" placeholder="e.g. 0803 000 0000" type="tel">
+
+<p class="signup-label">Email Address</p>
+<input id="suEmail" class="signup-input" placeholder="e.g. you@gmail.com" type="email">
+
+<button class="btn" onclick="doSignup()">SIGN UP & START COURSE →</button>
+<p style="font-size:12px;text-align:center;color:#64748B">By signing up, your name is locked for your certificate. It cannot be edited later.</p>
+</div>
+
+<div id="welcomeBack" class="card" style="display:none;text-align:center">
+<p style="margin:0">👋 Welcome back, <b id="welcomeName"></b></p>
+<p style="font-size:13px;color:#64748B;margin:6px 0 0 0">Your account is locked. Certificate name: <b id="welcomeCertName"></b></p>
+</div>
+
+<!-- COURSE CONTENT - HIDDEN UNTIL SIGNUP -->
+<div id="courseContent" style="display:none">
 <p>Tap any Module to open it. Tap <b>← BACK</b> to return to list.</p>
 
 <div class="module-head" onclick="openModule('m1')">
@@ -390,12 +420,11 @@ p{line-height:1.7;font-size:15.5px}
 <p><b>🎓 CONGRATULATIONS! You finished SOKOTECH AI INSTITUTE!</b><br>You can now: Use AI, Build Websites, Save Data, And Earn Online — with only your phone.</p>
 <button class="btn" onclick="markDone('m4')">I FINISHED THE COURSE 🎓</button>
 
-<!-- CERTIFICATE SECTION - NAME LOCKED FROM SIGNUP, FOUNDER SIGNATURE EMBEDDED -->
+<!-- CERTIFICATE - AUTO GENERATED WHEN MODULE 4 COMPLETED, NAME LOCKED FROM SIGNUP -->
 <div style="margin-top:20px;border-top:2px dashed #E2E8F0;padding-top:16px">
-<h3>🏆 GET YOUR CERTIFICATE</h3>
-<p style="font-size:14px">Your certificate name is <b>locked</b> from your signup. It cannot be changed or edited. This stops piracy.</p>
+<h3>🏆 YOUR CERTIFICATE IS READY</h3>
+<p style="font-size:14px">Certificate name is locked from your signup. It cannot be changed.</p>
 <p style="font-size:14px">Certificate for: <b id="lockedNameDisplay">Loading...</b></p>
-<button class="btn-gold" onclick="generateCertificate()">🎓 GENERATE MY CERTIFICATE</button>
 
 <div id="certWrap" class="cert-wrap">
 <div id="certPrint" class="cert">
@@ -413,8 +442,8 @@ p{line-height:1.7;font-size:15.5px}
 </div>
 </div>
 <button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
-<button class="btn-gold no-print" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE (If PDF fails)</button>
-<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF / PRINT → In print page, choose Destination: <b>Save as PDF</b> → Save. If PDF fails, tap SAVE AS IMAGE.</p>
+<button class="btn-gold no-print" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE / JPEG</button>
+<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF → Choose Destination: <b>Save as PDF</b> → Save. Or tap SAVE AS IMAGE to download JPEG picture to print later.</p>
 </div>
 </div>
 <!-- END CERTIFICATE -->
@@ -424,13 +453,41 @@ p{line-height:1.7;font-size:15.5px}
 </div>
 
 </div>
+</div>
 <div class="footer"><p>© 2026 SOKOTECH AI INSTITUTE • PREVIEW MODE</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 var m1Locked = false;
 var m1EndTime = 0;
 var m1TimerInterval = null;
+function doSignup(){
+  var name=document.getElementById('suName').value.trim();
+  var wa=document.getElementById('suWhatsapp').value.trim();
+  var email=document.getElementById('suEmail').value.trim();
+  if(!name){ alert('Please enter your full name as you want it in your certificate'); return; }
+  if(!wa){ alert('Please enter your WhatsApp number'); return; }
+  if(localStorage.getItem('sokotech_signup_done')){ alert('You already signed up. Your account is locked.'); return; }
+  if(!confirm('Confirm: Your name "'+name+'" will be LOCKED for your certificate and can NEVER be changed. Tap OK to continue.')){ return; }
+  localStorage.setItem('sokotech_name', name);
+  localStorage.setItem('sokotech_whatsapp', wa);
+  localStorage.setItem('sokotech_email', email);
+  localStorage.setItem('sokotech_signup_done','yes');
+  localStorage.setItem('sokotech_cert_id','SOKO-'+Math.floor(1000+Math.random()*9000)+'-'+new Date().getFullYear());
+  showCourse();
+}
+function showCourse(){
+  document.getElementById('signupGate').style.display='none';
+  document.getElementById('courseContent').style.display='block';
+  var name=localStorage.getItem('sokotech_name');
+  if(name){
+    document.getElementById('welcomeBack').style.display='block';
+    document.getElementById('welcomeName').innerText=name;
+    document.getElementById('welcomeCertName').innerText=name;
+    var ld=document.getElementById('lockedNameDisplay'); if(ld) ld.innerText=name;
+  }
+}
 function openModule(id){
+  if(!localStorage.getItem('sokotech_signup_done')){ alert('Please sign up first to unlock the course.'); return; }
   if(m1Locked && id !== 'm1'){ alert('⏳ Focus Time! Finish Module 1 first. Remaining: ' + document.getElementById('m1Timer').innerText + '. You cannot jump to another module yet.'); return; }
   if(id === 'm1' && !localStorage.getItem('sokotech_m1_done')){
     if(!m1Locked){ startM1Lock(); }
@@ -476,34 +533,35 @@ function closeAll(skipCheck){
 }
 function markDone(id){
   if(id==='m1' && m1Locked){ alert('⏳ Finish your 15 minutes focus time first. Remaining: ' + document.getElementById('m1Timer').innerText); return; }
+  if(id==='m4'){
+    generateCertificate();
+    alert('🎓 Congratulations! Your certificate is ready below. Tap SAVE AS PDF or SAVE AS IMAGE to save it.');
+    return;
+  }
   alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(true);
 }
-function getLockedName(){
-  return localStorage.getItem('sokotech_name') || localStorage.getItem('sokotech_signup_name') || localStorage.getItem('student_name') || '';
-}
 function generateCertificate(){
-  var name = getLockedName();
-  if(!name){ alert('No signup name found. Please Sign In with your registered account first. Your certificate name comes only from signup and cannot be typed here.'); return; }
+  var name = localStorage.getItem('sokotech_name') || '';
+  if(!name){ alert('Please sign up first. Certificate name comes only from signup.'); return; }
   document.getElementById('certName').innerText = name;
   document.getElementById('certSignName').innerText = name;
   var today = new Date();
   var dateStr = today.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
   document.getElementById('certDate').innerText = 'Date: ' + dateStr;
-  var id = 'SOKO-' + Math.floor(1000 + Math.random()*9000) + '-' + today.getFullYear();
-  document.getElementById('certId').innerText = 'Certificate ID: ' + id;
+  var cid = localStorage.getItem('sokotech_cert_id');
+  if(!cid){ cid='SOKO-'+Math.floor(1000+Math.random()*9000)+'-'+today.getFullYear(); localStorage.setItem('sokotech_cert_id',cid); }
+  document.getElementById('certId').innerText = 'Certificate ID: ' + cid;
   document.getElementById('certWrap').style.display = 'block';
-  document.getElementById('certWrap').scrollIntoView({behavior:'smooth'});
+  setTimeout(function(){ document.getElementById('certWrap').scrollIntoView({behavior:'smooth'}); },300);
 }
 function printCertificate(){ window.print(); }
 function downloadCertImage(){
   html2canvas(document.getElementById('certPrint')).then(function(canvas){
-    var a=document.createElement('a'); a.download='SOKOTECH-Certificate.png'; a.href=canvas.toDataURL(); a.click();
+    var a=document.createElement('a'); a.download='SOKOTECH-Certificate.jpg'; a.href=canvas.toDataURL('image/jpeg',0.95); a.click();
   });
 }
 window.onload = function(){
-  var name = getLockedName();
-  var disp=document.getElementById('lockedNameDisplay');
-  if(disp){ disp.innerText = name ? name : 'Not signed in - please Sign In'; }
+  if(localStorage.getItem('sokotech_signup_done')){ showCourse(); }
   var savedStart = localStorage.getItem('sokotech_m1_start');
   if(savedStart && !localStorage.getItem('sokotech_m1_done')){
     var remain = parseInt(savedStart) - Date.now();
