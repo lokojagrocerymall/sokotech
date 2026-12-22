@@ -19,9 +19,11 @@ body{font-family:Arial,sans-serif;background:#F8FAFC;color:#0F172A;margin:0;padd
 .module-head{background:#0F172A;color:white;border-radius:16px;padding:20px;margin:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .module-head h2{margin:0;font-size:19px}
 .module-head span{font-size:22px}
+.module-head.locked{opacity:0.45;cursor:not-allowed}
 .module-content{display:none}
 .module-content.active{display:block}
 .back{background:#0F172A;color:white;border:none;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin-bottom:10px}
+.back:disabled{opacity:0.5;cursor:not-allowed}
 h3{font-size:19px}
 p{line-height:1.7;font-size:15.5px}
 .formula{background:#FFF7ED;border-left:5px solid #F97316;padding:13px;border-radius:10px}
@@ -44,10 +46,8 @@ p{line-height:1.7;font-size:15.5px}
 .cert .sign{margin-top:26px;display:flex;justify-content:space-between;text-align:center;font-size:13px}
 .cert .sign div{border-top:2px solid #0F172A;padding-top:6px;width:45%}
 .cert input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;margin:8px 0}
-.sig-pad{border:2px dashed #94A3B8;border-radius:12px;background:#FFFBEB;width:100%;height:120px;touch-action:none;display:block}
-.sig-label{font-size:13px;font-weight:bold;margin:10px 0 6px 0}
-.sig-btns{display:flex;gap:8px}
-.sig-btns button{flex:1;padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+.lock-box{background:#FEF3C7;border:2px solid #F59E0B;padding:14px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
+.lock-box span{font-size:22px;color:#92400E}
 @media print{
   body *{visibility:hidden}
   #certPrint, #certPrint *{visibility:visible}
@@ -76,6 +76,7 @@ p{line-height:1.7;font-size:15.5px}
 <div class="card">
 <h2>MODULE 1: <span class="blue">AI AUTOMATION</span> & <span class="orange">UTILIZATION</span></h2>
 <p>Welcome to Module 1. You will learn what AI is, how to talk to AI, and how to use AI to work faster, build projects, and earn money — using only your phone.</p>
+<div class="lock-box" id="m1LockBox">⏳ FOCUS TIME — Stay in Module 1 for <span id="m1Timer">15:00</span><br><span style="font-size:13px;font-weight:normal">You cannot go back or jump to Module 2 until the time finishes. Read carefully.</span></div>
 </div>
 
 <div class="card">
@@ -390,22 +391,11 @@ p{line-height:1.7;font-size:15.5px}
 <p><b>🎓 CONGRATULATIONS! You finished SOKOTECH AI INSTITUTE!</b><br>You can now: Use AI, Build Websites, Save Data, And Earn Online — with only your phone.</p>
 <button class="btn" onclick="markDone('m4')">I FINISHED THE COURSE 🎓</button>
 
-<!-- CERTIFICATE SECTION - ONLY UPDATE -->
+<!-- CERTIFICATE SECTION - NO SIGNATURE -->
 <div style="margin-top:20px;border-top:2px dashed #E2E8F0;padding-top:16px">
 <h3>🏆 GET YOUR CERTIFICATE</h3>
 <p style="font-size:14px">Your name from registration will appear automatically. If name is empty, type it below.</p>
 <input id="certNameInput" placeholder="Your Full Name For Certificate">
-
-<p class="sig-label">✍️ 1. STUDENT - Sign here with your finger:</p>
-<canvas id="studentPad" class="sig-pad"></canvas>
-<div class="sig-btns"><button onclick="clearPad('studentPad')">Clear</button><button onclick="saveStudentSig()" style="background:#22C55E;color:white">Save My Signature</button></div>
-
-<p class="sig-label">✍️ 2. FOUNDER - Sign once, it will save for all students:</p>
-<canvas id="founderPad" class="sig-pad"></canvas>
-<div class="sig-btns"><button onclick="clearPad('founderPad')">Clear</button><button onclick="saveFounderSig()" style="background:#0F172A;color:white">Save Founder Signature</button></div>
-<p id="founderSavedMsg" style="font-size:12px;color:#16A34A;font-weight:bold"></p>
-<p id="founderCodeBox" style="font-size:11px;word-break:break-all;background:#F1F5F9;padding:8px;border-radius:8px;display:none"></p>
-
 <button class="btn-gold" onclick="generateCertificate()">🎓 GENERATE MY CERTIFICATE</button>
 
 <div id="certWrap" class="cert-wrap">
@@ -418,9 +408,9 @@ p{line-height:1.7;font-size:15.5px}
 <p class="course">AI Automation & Utilization Training<br>Modules 1 - 4: AI Automation • Build Website With GitHub + Vercel • Supabase Database • How To Earn Online With AI</p>
 <p style="font-size:14px">Learn AI. Build. Earn.</p>
 <div class="date"><span id="certDate"></span><br><span id="certId"></span></div>
-<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">
-<div style="text-align:center;flex:1"><img id="certStudentSigImg" style="max-width:100%;height:60px;display:none"><div style="border-top:2px solid #0F172A;padding-top:6px;font-size:13px"><b id="certSignName">Student</b><br>Student Signature</div></div>
-<div style="text-align:center;flex:1"><img id="certFounderSigImg" style="max-width:100%;height:60px;display:none"><div style="border-top:2px solid #0F172A;padding-top:6px;font-size:13px"><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div></div>
+<div class="sign">
+<div><b id="certSignName">Student</b><br>Student Name</div>
+<div><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized</div>
 </div>
 </div>
 <button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
@@ -438,31 +428,56 @@ p{line-height:1.7;font-size:15.5px}
 <div class="footer"><p>© 2026 SOKOTECH AI INSTITUTE • PREVIEW MODE</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-var FOUNDER_SIG = "";
-function openModule(id){ closeAll(); document.getElementById(id).classList.add('active'); document.getElementById(id).scrollIntoView({behavior:'smooth'}); var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='none'); }
-function closeAll(){ var contents=document.querySelectorAll('.module-content'); contents.forEach(c=>c.classList.remove('active')); var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='flex'); window.scrollTo({top:0,behavior:'smooth'}); }
-function markDone(id){ alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(); }
-function setupPad(id){
-  var c=document.getElementById(id); if(!c) return; var ctx=c.getContext('2d');
-  function resize(){ var r=c.getBoundingClientRect(); c.width=r.width; c.height=120; ctx.strokeStyle='#0F172A'; ctx.lineWidth=2; ctx.lineCap='round'; }
-  resize();
-  var drawing=false, last=null;
-  function pos(e){ var r=c.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left, y:t.clientY-r.top}; }
-  c.addEventListener('touchstart',function(e){ e.preventDefault(); drawing=true; last=pos(e); });
-  c.addEventListener('touchmove',function(e){ e.preventDefault(); if(!drawing) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
-  c.addEventListener('touchend',function(){ drawing=false; });
-  c.addEventListener('mousedown',function(e){ drawing=true; last=pos(e); });
-  c.addEventListener('mousemove',function(e){ if(!drawing) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
-  c.addEventListener('mouseup',function(){ drawing=false; });
+var m1Locked = false;
+var m1EndTime = 0;
+var m1TimerInterval = null;
+function openModule(id){
+  if(m1Locked && id !== 'm1'){ alert('⏳ Focus Time! Finish Module 1 first. Remaining: ' + document.getElementById('m1Timer').innerText + '. You cannot jump to another module yet.'); return; }
+  if(id === 'm1' && !localStorage.getItem('sokotech_m1_done')){
+    if(!m1Locked){ startM1Lock(); }
+  }
+  closeAll(true);
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='none');
 }
-function clearPad(id){ var c=document.getElementById(id); c.getContext('2d').clearRect(0,0,c.width,c.height); }
-function saveStudentSig(){ var d=document.getElementById('studentPad').toDataURL(); localStorage.setItem('sokotech_student_sig', d); alert('✅ Your signature saved! Now tap GENERATE MY CERTIFICATE'); }
-function saveFounderSig(){
-  var d=document.getElementById('founderPad').toDataURL();
-  localStorage.setItem('sokotech_founder_sig', d);
-  document.getElementById('founderSavedMsg').innerText='✅ Founder signature saved on THIS phone. To make it show on ALL student phones, copy the code below and paste it into FOUNDER_SIG in course.html:';
-  var box=document.getElementById('founderCodeBox'); box.style.display='block'; box.innerText=d;
-  alert('✅ Founder signature saved on this phone. Copy the code shown below and paste it into FOUNDER_SIG in the file so all students see it.');
+function startM1Lock(){
+  m1Locked = true;
+  m1EndTime = Date.now() + (15*60*1000);
+  localStorage.setItem('sokotech_m1_start', m1EndTime);
+  var box=document.getElementById('m1LockBox'); if(box) box.style.display='block';
+  updateM1Timer();
+  m1TimerInterval=setInterval(updateM1Timer,1000);
+  updateBackButtons();
+}
+function updateM1Timer(){
+  var remain = m1EndTime - Date.now();
+  if(remain <= 0){
+    m1Locked = false; clearInterval(m1TimerInterval);
+    localStorage.setItem('sokotech_m1_done','yes');
+    var t=document.getElementById('m1Timer'); if(t) t.innerText='00:00';
+    var box=document.getElementById('m1LockBox'); if(box) box.innerHTML='✅ <b>Focus Time Complete!</b> You can now go back or move to Module 2.';
+    updateBackButtons(); return;
+  }
+  var m=Math.floor(remain/60000); var s=Math.floor((remain%60000)/1000);
+  var txt=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
+  var t=document.getElementById('m1Timer'); if(t) t.innerText=txt;
+}
+function updateBackButtons(){
+  var btns=document.querySelectorAll('#m1 .back');
+  btns.forEach(function(b){ b.disabled = m1Locked; });
+}
+function closeAll(skipCheck){
+  if(m1Locked && !skipCheck){ alert('⏳ Focus Time! Stay in Module 1 for ' + document.getElementById('m1Timer').innerText + ' more. Read carefully, do not rush.'); return; }
+  var contents=document.querySelectorAll('.module-content'); contents.forEach(c=>c.classList.remove('active'));
+  var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='flex');
+  if(m1Locked){ heads.forEach(function(h){ if(h.getAttribute('onclick') && h.getAttribute('onclick').indexOf("'m1'")<0){ h.classList.add('locked'); } }); }
+  else { heads.forEach(function(h){ h.classList.remove('locked'); }); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function markDone(id){
+  if(id==='m1' && m1Locked){ alert('⏳ Finish your 15 minutes focus time first. Remaining: ' + document.getElementById('m1Timer').innerText); return; }
+  alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(true);
 }
 function generateCertificate(){
   var savedName = localStorage.getItem('sokotech_name') || '';
@@ -477,11 +492,6 @@ function generateCertificate(){
   document.getElementById('certDate').innerText = 'Date: ' + dateStr;
   var id = 'SOKO-' + Math.floor(1000 + Math.random()*9000) + '-' + today.getFullYear();
   document.getElementById('certId').innerText = 'Certificate ID: ' + id;
-  var sSig = localStorage.getItem('sokotech_student_sig');
-  if(sSig){ var im=document.getElementById('certStudentSigImg'); im.src=sSig; im.style.display='block'; }
-  var fSig = FOUNDER_SIG || localStorage.getItem('sokotech_founder_sig');
-  if(fSig){ var fm=document.getElementById('certFounderSigImg'); fm.src=fSig; fm.style.display='block'; }
-  else { alert('Note: Founder signature not saved yet. Founder should sign once above and tap Save Founder Signature, then paste the code into FOUNDER_SIG.'); }
   document.getElementById('certWrap').style.display = 'block';
   document.getElementById('certWrap').scrollIntoView({behavior:'smooth'});
 }
@@ -492,11 +502,21 @@ function downloadCertImage(){
   });
 }
 window.onload = function(){
-  setupPad('studentPad'); setupPad('founderPad');
   var saved = localStorage.getItem('sokotech_name');
   if(saved){ document.getElementById('certNameInput').value = saved; }
-  if(FOUNDER_SIG || localStorage.getItem('sokotech_founder_sig')){ document.getElementById('founderSavedMsg').innerText='✅ Founder signature already saved.'; }
+  var savedStart = localStorage.getItem('sokotech_m1_start');
+  if(savedStart && !localStorage.getItem('sokotech_m1_done')){
+    var remain = parseInt(savedStart) - Date.now();
+    if(remain > 0){ m1Locked=true; m1EndTime=parseInt(savedStart); updateM1Timer(); m1TimerInterval=setInterval(updateM1Timer,1000); }
+    else { localStorage.setItem('sokotech_m1_done','yes'); }
+  }
+  if(localStorage.getItem('sokotech_m1_done')){
+    var box=document.getElementById('m1LockBox'); if(box) box.innerHTML='✅ <b>Focus Time Complete!</b> You can now go back or move to Module 2.';
+  }
 }
+window.addEventListener('beforeunload', function(e){
+  if(m1Locked){ e.preventDefault(); e.returnValue='⏳ Focus Time! Stay in Module 1. Are you sure you want to leave?'; }
+});
 </script>
 </body>
 </html>
