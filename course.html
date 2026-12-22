@@ -37,11 +37,11 @@ p{line-height:1.7;font-size:15.5px}
 .btn-gold{display:block;text-align:center;background:#F59E0B;color:white;padding:16px;border-radius:12px;font-weight:bold;margin:12px 0;border:none;width:100%;font-size:17px;cursor:pointer}
 .btn-dark{display:block;text-align:center;background:#0F172A;color:white;padding:15px;border-radius:12px;font-weight:bold;margin:12px 0;border:none;width:100%;font-size:16px;cursor:pointer}
 .cert-wrap{display:none;margin:16px 0}
-.cert{background:white;border:6px double #F59E0B;border-radius:16px;padding:28px 20px;text-align:center}
+.cert{background:white;border:6px double #F59E0B;border-radius:16px;padding:28px 20px;text-align:center;max-width:680px;margin:auto}
 .cert h1{font-size:26px;margin:5px 0}
-.cert h2{font-size:32px;color:#0F172A;margin:10px 0;text-transform:uppercase;border-bottom:2px solid #F59E0B;display:inline-block;padding-bottom:6px}
+.cert h2{font-size:30px;color:#0F172A;margin:10px 0;text-transform:uppercase;border-bottom:2px solid #F59E0B;display:inline-block;padding-bottom:6px;word-break:break-word}
 .cert .for{font-size:14px;color:#64748B;margin-top:14px}
-.cert .course{font-size:16px;font-weight:bold;margin:10px 0}
+.cert .course{font-size:15px;font-weight:bold;margin:10px 0;line-height:1.6}
 .cert .date{font-size:13px;color:#64748B;margin-top:14px}
 .cert .sign-center{margin-top:28px;text-align:center}
 .cert .sign-center img{max-width:180px;max-height:70px;display:block;margin:0 auto 4px auto}
@@ -53,12 +53,6 @@ p{line-height:1.7;font-size:15.5px}
 .signup-input{width:100%;padding:14px;border:2px solid #E2E8F0;border-radius:12px;box-sizing:border-box;margin:8px 0;font-size:16px}
 .signup-note{font-size:13px;color:#DC2626;font-weight:bold;margin:2px 0 10px 0}
 .signup-label{font-size:14px;font-weight:bold;margin-top:10px}
-@media print{
-  body *{visibility:hidden}
-  #certPrint, #certPrint *{visibility:visible}
-  #certPrint{position:absolute;left:0;top:0;width:100%;display:block !important}
-  .no-print{display:none !important}
-}
 </style>
 </head>
 <body>
@@ -446,9 +440,9 @@ p{line-height:1.7;font-size:15.5px}
 </div>
 <div class="cert-address">3rd Floor, Mary Plaza, Ganaja Roundabout, Ganaja, Lokoja<br>SOKOTECH AI INSTITUTE</div>
 </div>
-<button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
-<button class="btn-gold no-print" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE / JPEG</button>
-<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF → Choose Destination: <b>Save as PDF</b> → Save. Or tap SAVE AS IMAGE to download JPEG picture to print later.</p>
+<button id="pdfBtn" class="btn-dark" onclick="downloadCertPDF()">⬇️ DOWNLOAD AS PDF — Direct, No Printer</button>
+<button class="btn-gold" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE / JPEG</button>
+<p style="font-size:12px;text-align:center;color:#64748B">Tap DOWNLOAD AS PDF → PDF will download directly to your phone. No printer screen. Then you can print it at any business centre.</p>
 </div>
 </div>
 <!-- END CERTIFICATE -->
@@ -461,6 +455,7 @@ p{line-height:1.7;font-size:15.5px}
 </div>
 <div class="footer"><p>© 2026 SOKOTECH AI INSTITUTE • PREVIEW MODE</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 var m1Locked = false;
 var m1EndTime = 0;
@@ -540,7 +535,7 @@ function markDone(id){
   if(id==='m1' && m1Locked){ alert('⏳ Finish your 15 minutes focus time first. Remaining: ' + document.getElementById('m1Timer').innerText); return; }
   if(id==='m4'){
     generateCertificate();
-    alert('🎓 Congratulations! Your certificate is ready below. Tap SAVE AS PDF or SAVE AS IMAGE to save it.');
+    alert('🎓 Congratulations! Your certificate is ready below. Tap DOWNLOAD AS PDF to save it.');
     return;
   }
   alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(true);
@@ -558,9 +553,26 @@ function generateCertificate(){
   document.getElementById('certWrap').style.display = 'block';
   setTimeout(function(){ document.getElementById('certWrap').scrollIntoView({behavior:'smooth'}); },300);
 }
-function printCertificate(){ window.print(); }
+function downloadCertPDF(){
+  var btn=document.getElementById('pdfBtn'); btn.innerText='⏳ Creating PDF... Please wait';
+  html2canvas(document.getElementById('certPrint'), {scale:2, useCORS:true, backgroundColor:'#ffffff'}).then(function(canvas){
+    var imgData = canvas.toDataURL('image/jpeg', 0.98);
+    var pdf = new jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+    var pageW = pdf.internal.pageSize.getWidth();
+    var pageH = pdf.internal.pageSize.getHeight();
+    var imgW = pageW - 10;
+    var imgH = (canvas.height * imgW) / canvas.width;
+    if(imgH > pageH - 10){ imgH = pageH - 10; imgW = (canvas.width * imgH) / canvas.height; }
+    var x = (pageW - imgW) / 2;
+    var y = (pageH - imgH) / 2;
+    pdf.addImage(imgData, 'JPEG', x, y, imgW, imgH);
+    var name = (localStorage.getItem('sokotech_name') || 'Student').replace(/\s+/g,'-');
+    pdf.save('SOKOTECH-Certificate-' + name + '.pdf');
+    btn.innerText='⬇️ DOWNLOAD AS PDF — Direct, No Printer';
+  }).catch(function(){ btn.innerText='⬇️ DOWNLOAD AS PDF — Direct, No Printer'; alert('PDF failed, please tap SAVE AS IMAGE instead.'); });
+}
 function downloadCertImage(){
-  html2canvas(document.getElementById('certPrint')).then(function(canvas){
+  html2canvas(document.getElementById('certPrint'), {scale:2, useCORS:true, backgroundColor:'#ffffff'}).then(function(canvas){
     var a=document.createElement('a'); a.download='SOKOTECH-Certificate.jpg'; a.href=canvas.toDataURL('image/jpeg',0.95); a.click();
   });
 }
