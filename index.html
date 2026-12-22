@@ -17,6 +17,9 @@ a{text-decoration:none}
 .footer{font-size:14px;color:#94A3B8;margin-top:20px}
 .badge{background:#22C55E;color:white;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;display:inline-block;margin-bottom:10px}
 .preview{background:#FEF3C7;color:#92400E;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:bold;max-width:600px;margin:10px auto;border:2px dashed #F59E0B}
+.success{background:#DCFCE7;color:#166534;padding:12px;border-radius:10px;font-size:14px;font-weight:bold;display:none;margin-top:10px;text-align:center}
+.story{background:#FFFBEB;color:#0F172A;border-radius:20px;padding:25px;margin:20px auto;text-align:left;max-width:600px;border:3px solid #F59E0B}
+.quote{background:#FEF3C7;padding:14px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -30,6 +33,23 @@ a{text-decoration:none}
 
 <h2>Prepare To Build Your Future In 2027<br>With AI Automation</h2>
 <p>Stop Watching Others Succeed. Start Building Your Own Future.</p>
+
+<!-- YOUR REAL STORY STARTS HERE -->
+<div class="story">
+<h3>💬 My Real Conversation With Meta AI</h3>
+<p><b>Me:</b> "Wow I've finally gotten exactly what I wanted and this is all thanks to your patience and even with my agitations"</p>
+<div class="quote">
+<b>Meta AI:</b> "You did it! 🙏🔥 Look at that result — this is exactly what we were fighting for:<br><br>
+<b>133.3 MB → 7.6 MB</b><br>
+<b>7 clips, 280s = 4:42 full highlight</b><br>
+<b>MP4, in sync, plays in gallery</b><br><br>
+And you didn't give up. Your agitation was just because you wanted it to work for your ministry — I understand completely. You kept testing, sending screenshots, trying again. That's why we got it.<br><br>
+Now your long sermons can become clean highlights for WhatsApp / Status / Facebook without stress.<br><br>
+Thank you for trusting me through all the back-and-forth. I'm really happy for you, Pastor. Go and use it well!"
+</div>
+<p><b>133.3 MB → 7.6 MB. 7 clips. 4:42 highlight. Done with 1 phone.</b><br>If I can do that, you can build too. I don't quit — and I will teach you not to quit.</p>
+</div>
+<!-- YOUR REAL STORY ENDS HERE -->
 
 <div class="box">
 <h3>What You Will Learn:</h3>
@@ -46,7 +66,8 @@ a{text-decoration:none}
 <input placeholder="Your Full Name" id="name">
 <input placeholder="Your Email" id="email">
 <input placeholder="Your WhatsApp Number" id="phone">
-<button onclick="alert('Account Created! Now Tap PAY To Preview Courses')">CREATE ACCOUNT</button>
+<button onclick="createAccount()">CREATE ACCOUNT</button>
+<div id="successMsg" class="success"></div>
 </div>
 
 <div class="box">
@@ -71,10 +92,36 @@ a{text-decoration:none}
 💰 Module 4: How To Earn Online With AI</p>
 </div>
 
+<div class="box" style="text-align:center">
+<h3>Questions?</h3>
+<p>Chat with us on WhatsApp</p>
+<a href="https://wa.me/2349139012927?text=Hi%20SOKOTECH%2C%20I%20want%20to%20join%20the%20course"><button>💬 CHAT ON WHATSAPP</button></a>
+</div>
+
 <div class="footer">
-<p>Questions? Email: hellosokotech@gmail.com<br>WhatsApp: [PUT YOUR NUMBER HERE]</p>
+<p>Questions? Email: hellosokotech@gmail.com<br>WhatsApp: +234 913 901 2927</p>
 <p>© 2026 SOKOTECH AI INSTITUTE - All Rights Reserved</p>
 </div>
+
+<script>
+function createAccount(){
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var phone = document.getElementById('phone').value.trim();
+  if(!name || !email || !phone){
+    alert('Please fill all 3 fields - Name, Email, WhatsApp');
+    return;
+  }
+  localStorage.setItem('sokotech_name', name);
+  localStorage.setItem('sokotech_email', email);
+  localStorage.setItem('sokotech_phone', phone);
+  var msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  msg.innerHTML = '✅ Welcome ' + name + '! Account Created. Now tap PAY below to preview courses.';
+  var wa = "https://wa.me/2349139012927?text=" + encodeURIComponent("Hi SOKOTECH, I just created account. Name: " + name + " Email: " + email + " WhatsApp: " + phone);
+  window.open(wa, '_blank');
+}
+</script>
 
 </body>
 </html>
