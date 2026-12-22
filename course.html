@@ -31,7 +31,26 @@ p{line-height:1.7;font-size:15.5px}
 .img-box img{width:100%;border-radius:14px;background:#E2E8F0}
 .caption{font-size:13px;color:#64748B;text-align:center;margin:6px 0 14px 0}
 .btn{display:block;text-align:center;background:#22C55E;color:white;padding:15px;border-radius:12px;font-weight:bold;text-decoration:none;margin:12px 0;border:none;width:100%;font-size:16px;cursor:pointer}
+.btn-gold{display:block;text-align:center;background:#F59E0B;color:white;padding:16px;border-radius:12px;font-weight:bold;margin:12px 0;border:none;width:100%;font-size:17px;cursor:pointer}
+.btn-dark{display:block;text-align:center;background:#0F172A;color:white;padding:15px;border-radius:12px;font-weight:bold;margin:12px 0;border:none;width:100%;font-size:16px;cursor:pointer}
 .footer{text-align:center;color:#94A3B8;font-size:13px;padding:20px}
+/* CERTIFICATE */
+.cert-wrap{display:none;margin:16px 0}
+.cert{background:white;border:6px double #F59E0B;border-radius:16px;padding:28px 20px;text-align:center}
+.cert h1{font-size:26px;margin:5px 0}
+.cert h2{font-size:32px;color:#0F172A;margin:10px 0;text-transform:uppercase;border-bottom:2px solid #F59E0B;display:inline-block;padding-bottom:6px}
+.cert .for{font-size:14px;color:#64748B;margin-top:14px}
+.cert .course{font-size:16px;font-weight:bold;margin:10px 0}
+.cert .date{font-size:13px;color:#64748B;margin-top:14px}
+.cert .sign{margin-top:26px;display:flex;justify-content:space-between;text-align:center;font-size:13px}
+.cert .sign div{border-top:2px solid #0F172A;padding-top:6px;width:45%}
+.cert input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;margin:8px 0}
+@media print{
+  body *{visibility:hidden}
+  #certPrint, #certPrint *{visibility:visible}
+  #certPrint{position:absolute;left:0;top:0;width:100%;display:block !important}
+  .no-print{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -45,328 +64,97 @@ p{line-height:1.7;font-size:15.5px}
 <div class="preview">⚠️ PREVIEW MODE — Payment link removed for building. Tap PAY to preview course. Will lock back when finished.</div>
 <p>Tap any Module to open it. Tap <b>← BACK</b> to return to list.</p>
 
-<div class="module-head" onclick="openModule('m1')">
-<h2>📘 MODULE 1: AI Automation & Utilization</h2><span>›</span>
-</div>
+<div class="module-head" onclick="openModule('m1')"><h2>📘 MODULE 1: AI Automation & Utilization</h2><span>›</span></div>
 <div id="m1" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-
-<div class="card">
-<h2>MODULE 1: <span class="blue">AI AUTOMATION</span> & <span class="orange">UTILIZATION</span></h2>
-<p>Welcome to Module 1. You will learn what AI is, how to talk to AI, and how to use AI to work faster, build projects, and earn money — using only your phone.</p>
+<div class="card"><h2>MODULE 1: <span class="blue">AI AUTOMATION</span> & <span class="orange">UTILIZATION</span></h2><p>Welcome to Module 1. You will learn what AI is, how to talk to AI, and how to use AI to work faster, build projects, and earn money — using only your phone.</p></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 1.1: WHAT IS AI?</h3><h3 class="orange">AI Is Your Smart Assistant</h3><p>AI means <b>Artificial Intelligence</b>. It is a computer program that can think, learn, and help you do work like a human.</p><p>Examples: <b>Meta AI on WhatsApp, ChatGPT, Google Assistant, TikTok recommendation.</b></p><div class="tip"><b>💡 Key Rule:</b> AI does not replace you. AI helps you work faster.</div><p class="caption">Lesson 1.1 - Image</p><div class="img-box"><img src="lesson-1-1.jpg" alt="Lesson 1.1"></div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 1.2: HOW TO TALK TO AI</h3><h3 class="orange">Good Prompt = Good Answer</h3><p>A <b>Prompt</b> is the instruction you give to AI.</p><p><b>Bad Prompt:</b> "Write something about business"<br><b>Good Prompt:</b> "Write a 3-paragraph Instagram caption for a fashion business in Ilorin, for young women, in simple English, with a call to action to WhatsApp me."</p><div class="formula"><b>GOOD PROMPT FORMULA:</b><br>1. WHO<br>2. WHAT<br>3. WHO FOR<br>4. HOW<br>5. ACTION</div><p class="caption">Lesson 1.2 - Image</p><div class="img-box"><img src="lesson-1-2.jpg" alt="Lesson 1.2"></div><div class="task"><b>✅ TASK:</b> Open Meta AI. Ask: "Act as a business coach. Give me 5 business ideas I can start in Nigeria with only my phone and ₦0 capital."</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 1.3: AI TOOLS YOU MUST KNOW</h3><h3 class="purple">You Don't Need 100 Tools. You Need These 5.</h3><p><b>1. Meta AI / ChatGPT</b> - For writing<br><b>2. Canva AI</b> - For design<br><b>3. CapCut AI</b> - For video<br><b>4. Google Gemini</b> - For research<br><b>5. Notion AI</b> - For organizing</p><p class="caption">Lesson 1.3 - Image</p><div class="img-box"><img src="lesson-1-3.jpg" alt="Lesson 1.3"></div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 1.4: USE AI TO WRITE, DESIGN & PLAN</h3><h3 class="orange">Write - Design - Plan</h3><p><b>WRITE:</b> Captions, WhatsApp messages, CV<br><b>DESIGN:</b> Go to Canva, type "Create a flyer for a baking business"<br><b>PLAN:</b> Ask AI: "Create a 7-day content plan for my hair business on TikTok."</p><p class="caption">Lesson 1.4 - Image</p><div class="img-box"><img src="lesson-1-4.jpg" alt="Lesson 1.4"></div><div class="task"><b>✅ TASK:</b> Use AI to create: 1. Business name 2. Instagram bio 3. Flyer idea</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 1.5: AI AUTOMATION</h3><h3 class="purple">Make AI Work While You Sleep</h3><p>Automation means: You set it once, and it keeps working without you.</p><p>Examples: WhatsApp Auto Reply, Canva Schedule, Google Calendar Reminder.</p><p class="caption">Lesson 1.5 - Image</p><div class="img-box"><img src="lesson-1-5.jpg" alt="Lesson 1.5"></div><div class="task"><b>✅ TASK:</b> Turn ON WhatsApp Business Auto Reply today with your price list.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 1.6: PRACTICAL PROJECT</h3><h3 class="orange">Build Your First Business With AI In 30 Minutes</h3><p>Step 1: Ask AI for business name<br>Step 2: Ask AI to write Instagram bio<br>Step 3: Go to Canva and design flyer<br>Step 4: Ask AI to write 3 captions<br>Step 5: Post on WhatsApp Status / Instagram</p><p class="caption">Lesson 1.6 - Image</p><div class="img-box"><img src="lesson-1-6.jpg" alt="Lesson 1.6"></div></div>
+<div class="card"><h3>✅ MODULE 1 CHECKLIST</h3><p>[ ] I can explain AI<br>[ ] I can write a good prompt<br>[ ] I know 5 AI tools<br>[ ] I have created business name, bio and flyer<br>[ ] I have completed my project</p><button class="btn" onclick="markDone('m1')">I FINISHED MODULE 1 ✓</button><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
 </div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 1.1: WHAT IS AI?</h3>
-<h3 class="orange">AI Is Your Smart Assistant</h3>
-<p>AI means <b>Artificial Intelligence</b>. It is a computer program that can think, learn, and help you do work like a human.</p>
-<p>Examples: <b>Meta AI on WhatsApp, ChatGPT, Google Assistant, TikTok recommendation.</b></p>
-<div class="tip"><b>💡 Key Rule:</b> AI does not replace you. AI helps you work faster.</div>
-<p class="caption">Lesson 1.1 - Image</p>
-<div class="img-box"><img src="lesson-1-1.jpg" alt="Lesson 1.1"></div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 1.2: HOW TO TALK TO AI</h3>
-<h3 class="orange">Good Prompt = Good Answer</h3>
-<p>A <b>Prompt</b> is the instruction you give to AI.</p>
-<p><b>Bad Prompt:</b> "Write something about business"<br><b>Good Prompt:</b> "Write a 3-paragraph Instagram caption for a fashion business in Ilorin, for young women, in simple English, with a call to action to WhatsApp me."</p>
-<div class="formula"><b>GOOD PROMPT FORMULA:</b><br>1. WHO<br>2. WHAT<br>3. WHO FOR<br>4. HOW<br>5. ACTION</div>
-<p class="caption">Lesson 1.2 - Image</p>
-<div class="img-box"><img src="lesson-1-2.jpg" alt="Lesson 1.2"></div>
-<div class="task"><b>✅ TASK:</b> Open Meta AI. Ask: "Act as a business coach. Give me 5 business ideas I can start in Nigeria with only my phone and ₦0 capital."</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 1.3: AI TOOLS YOU MUST KNOW</h3>
-<h3 class="purple">You Don't Need 100 Tools. You Need These 5.</h3>
-<p><b>1. Meta AI / ChatGPT</b> - For writing<br><b>2. Canva AI</b> - For design<br><b>3. CapCut AI</b> - For video<br><b>4. Google Gemini</b> - For research<br><b>5. Notion AI</b> - For organizing</p>
-<p class="caption">Lesson 1.3 - Image</p>
-<div class="img-box"><img src="lesson-1-3.jpg" alt="Lesson 1.3"></div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 1.4: USE AI TO WRITE, DESIGN & PLAN</h3>
-<h3 class="orange">Write - Design - Plan</h3>
-<p><b>WRITE:</b> Captions, WhatsApp messages, CV<br><b>DESIGN:</b> Go to Canva, type "Create a flyer for a baking business"<br><b>PLAN:</b> Ask AI: "Create a 7-day content plan for my hair business on TikTok."</p>
-<p class="caption">Lesson 1.4 - Image</p>
-<div class="img-box"><img src="lesson-1-4.jpg" alt="Lesson 1.4"></div>
-<div class="task"><b>✅ TASK:</b> Use AI to create: 1. Business name 2. Instagram bio 3. Flyer idea</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 1.5: AI AUTOMATION</h3>
-<h3 class="purple">Make AI Work While You Sleep</h3>
-<p>Automation means: You set it once, and it keeps working without you.</p>
-<p>Examples: WhatsApp Auto Reply, Canva Schedule, Google Calendar Reminder.</p>
-<p class="caption">Lesson 1.5 - Image</p>
-<div class="img-box"><img src="lesson-1-5.jpg" alt="Lesson 1.5"></div>
-<div class="task"><b>✅ TASK:</b> Turn ON WhatsApp Business Auto Reply today with your price list.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 1.6: PRACTICAL PROJECT</h3>
-<h3 class="orange">Build Your First Business With AI In 30 Minutes</h3>
-<p>Step 1: Ask AI for business name<br>Step 2: Ask AI to write Instagram bio<br>Step 3: Go to Canva and design flyer<br>Step 4: Ask AI to write 3 captions<br>Step 5: Post on WhatsApp Status / Instagram</p>
-<p class="caption">Lesson 1.6 - Image</p>
-<div class="img-box"><img src="lesson-1-6.jpg" alt="Lesson 1.6"></div>
-</div>
-
-<div class="card">
-<h3>✅ MODULE 1 CHECKLIST</h3>
-<p>[ ] I can explain AI<br>[ ] I can write a good prompt<br>[ ] I know 5 AI tools<br>[ ] I have created business name, bio and flyer<br>[ ] I have completed my project</p>
-<button class="btn" onclick="markDone('m1')">I FINISHED MODULE 1 ✓</button>
-<button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-</div>
-</div>
-
-<!-- MODULE 2 -->
 <div class="module-head" onclick="openModule('m2')"><h2>🌐 MODULE 2: Build Website With GitHub + Vercel</h2><span>›</span></div>
 <div id="m2" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-
-<div class="card">
-<h2>MODULE 2: <span class="blue">BUILD WEBSITE</span> WITH <span class="orange">GITHUB + VERCEL</span></h2>
-<p>Welcome to Module 2. You will build your own website with only your phone. <b>You will NOT write code yourself.</b> Meta AI will write the code for you. You just tell Meta AI what you want, copy it, paste it, and publish.</p>
-<div class="tip"><b>💡 The Secret:</b> Meta AI = Your Coder. GitHub = Where Code Lives. Vercel = Puts It Online.</div>
+<div class="card"><h2>MODULE 2: <span class="blue">BUILD WEBSITE</span> WITH <span class="orange">GITHUB + VERCEL</span></h2><p>Welcome to Module 2. You will build your own website with only your phone. <b>You will NOT write code yourself.</b> Meta AI will write the code for you. You just tell Meta AI what you want, copy it, paste it, and publish.</p><div class="tip"><b>💡 The Secret:</b> Meta AI = Your Coder. GitHub = Where Code Lives. Vercel = Puts It Online.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 2.1: WHAT IS A WEBSITE?</h3><h3 class="orange">Your Shop On The Internet</h3><p>A website is your shop that never closes. People can see your business, your prices, and contact you on WhatsApp — even while you sleep.</p><p>A website has 3 parts: <b>1. Name (Domain) 2. Design (HTML) 3. Home (Hosting)</b></p><p>And you need 3 free tools: <b>1. Meta AI - Writes the code 2. GitHub - Keeps the code 3. Vercel - Puts it online</b></p><div class="tip"><b>💡 Key Rule:</b> You don't need money. You don't need a laptop. You don't need to know coding. Meta AI does the coding.</div><p class="caption">Lesson 2.1 - Image</p><div class="img-box"><img src="lesson-2-1.jpg" alt="Lesson 2.1"></div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 2.2: ASK META AI TO WRITE YOUR WEBSITE CODE</h3><h3 class="orange">Tell Meta AI Exactly What You Want</h3><p>You don't write code. You <b>tell Meta AI what you want</b>, like you tell a tailor what clothes you want.</p><p>Open WhatsApp → Tap Meta AI → Copy and paste this prompt, and change it to YOUR business:</p><div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Write a simple, beautiful HTML website for my baking business in Ilorin. Business name: Sweet Cakes By Aisha. Include: Home section, My Cakes and Prices, About Me, and a green WhatsApp button with my number 0800-000-0000. Make it work well on phone. Give me the full code in one file called index.html"</div><p>Meta AI will give you the full code. <b>Don't be scared of the code — just copy it all.</b></p><p class="caption">Lesson 2.2 - Image</p><div class="img-box"><img src="lesson-2-2.jpg" alt="Lesson 2.2"></div><div class="task"><b>✅ TASK:</b> Open Meta AI today. Tell it YOUR business name, what you sell, and your WhatsApp number. Ask it to write your website code.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 2.3: GITHUB - PASTE YOUR CODE HERE</h3><h3 class="purple">GitHub = Where Your Code Lives</h3><p>GitHub is where you keep the code Meta AI wrote for you.</p><p>Steps: <b>1. Go to github.com 2. Create free account 3. Tap New Repository 4. Name it my-first-website 5. Tap Add File → Create New File 6. Name it index.html 7. Paste the code from Meta AI 8. Tap Commit / Save</b></p><p>If Meta AI code is too long, tell Meta AI: <b>"Make it shorter and simpler"</b> and it will rewrite it.</p><p class="caption">Lesson 2.3 - Image</p><div class="img-box"><img src="lesson-2-3.jpg" alt="Lesson 2.3"></div><div class="task"><b>✅ TASK:</b> Create GitHub account, create index.html, paste your Meta AI code and save.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 2.4: FIX YOUR CODE WITH META AI</h3><h3 class="orange">If It Has Error, Ask Meta AI Again</h3><p>Sometimes code has small errors. You don't need to fix it yourself. Just copy the error and send it back to Meta AI.</p><div class="formula"><b>IF YOU SEE ERROR, TELL META AI:</b><br><br>"This code is not working. Here is the error: [paste error]. Please fix the full code for me and give me the corrected index.html"</div><p>Meta AI will fix it and give you new code. Copy the new code, go back to GitHub, edit index.html, paste and save again.</p><p class="caption">Lesson 2.4 - Image</p><div class="img-box"><img src="lesson-2-4.jpg" alt="Lesson 2.4"></div><div class="task"><b>✅ TASK:</b> If your site has any problem, screenshot the error and ask Meta AI to fix it.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 2.5: VERCEL - PUT YOUR SITE ONLINE</h3><h3 class="purple">Vercel = Your Shop Door</h3><p>Vercel takes your code from GitHub and puts it on the internet for free. It gives you a link like <b>my-business.vercel.app</b></p><p>Steps: <b>1. Go to vercel.com 2. Login with GitHub 3. Tap Add New → Project 4. Choose your repository my-first-website 5. Tap Deploy 6. Wait 1 minute — your link is ready!</b></p><p>To update your site anytime: <b>Ask Meta AI for new change → Copy new code → Paste in GitHub → Vercel updates automatically.</b></p><p class="caption">Lesson 2.5 - Image</p><div class="img-box"><img src="lesson-2-5.jpg" alt="Lesson 2.5"></div><div class="task"><b>✅ TASK:</b> Deploy your site on Vercel and copy your live link.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 2.6: PRACTICAL PROJECT</h3><h3 class="orange">Build Your Business Website In 30 Minutes - With Meta AI</h3><p>Step 1: Tell Meta AI your business name, what you sell, your prices, your WhatsApp number<br>Step 2: Copy the code Meta AI gives you<br>Step 3: Paste it in GitHub as index.html and Save<br>Step 4: Connect GitHub to Vercel and Tap Deploy<br>Step 5: Copy your live link<br>Step 6: Post link on WhatsApp Status / Instagram</p><p class="caption">Lesson 2.6 - Image</p><div class="img-box"><img src="lesson-2-6.jpg" alt="Lesson 2.6"></div></div>
+<div class="card"><h3>✅ MODULE 2 CHECKLIST</h3><p>[ ] I asked Meta AI to write my website code<br>[ ] I pasted the code in GitHub as index.html<br>[ ] I deployed on Vercel<br>[ ] My site is live<br>[ ] I shared my link</p><button class="btn" onclick="markDone('m2')">I FINISHED MODULE 2 ✓</button><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
 </div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.1: WHAT IS A WEBSITE?</h3>
-<h3 class="orange">Your Shop On The Internet</h3>
-<p>A website is your shop that never closes. People can see your business, your prices, and contact you on WhatsApp — even while you sleep.</p>
-<p>A website has 3 parts: <b>1. Name (Domain) 2. Design (HTML) 3. Home (Hosting)</b></p>
-<p>And you need 3 free tools: <b>1. Meta AI - Writes the code 2. GitHub - Keeps the code 3. Vercel - Puts it online</b></p>
-<div class="tip"><b>💡 Key Rule:</b> You don't need money. You don't need a laptop. You don't need to know coding. Meta AI does the coding.</div>
-<p class="caption">Lesson 2.1 - Image</p>
-<div class="img-box"><img src="lesson-2-1.jpg" alt="Lesson 2.1"></div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.2: ASK META AI TO WRITE YOUR WEBSITE CODE</h3>
-<h3 class="orange">Tell Meta AI Exactly What You Want</h3>
-<p>You don't write code. You <b>tell Meta AI what you want</b>, like you tell a tailor what clothes you want.</p>
-<p>Open WhatsApp → Tap Meta AI → Copy and paste this prompt, and change it to YOUR business:</p>
-<div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Write a simple, beautiful HTML website for my baking business in Ilorin. Business name: Sweet Cakes By Aisha. Include: Home section, My Cakes and Prices, About Me, and a green WhatsApp button with my number 0800-000-0000. Make it work well on phone. Give me the full code in one file called index.html"</div>
-<p>Meta AI will give you the full code. <b>Don't be scared of the code — just copy it all.</b></p>
-<p class="caption">Lesson 2.2 - Image</p>
-<div class="img-box"><img src="lesson-2-2.jpg" alt="Lesson 2.2"></div>
-<div class="task"><b>✅ TASK:</b> Open Meta AI today. Tell it YOUR business name, what you sell, and your WhatsApp number. Ask it to write your website code.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.3: GITHUB - PASTE YOUR CODE HERE</h3>
-<h3 class="purple">GitHub = Where Your Code Lives</h3>
-<p>GitHub is where you keep the code Meta AI wrote for you.</p>
-<p>Steps: <b>1. Go to github.com 2. Create free account 3. Tap New Repository 4. Name it my-first-website 5. Tap Add File → Create New File 6. Name it index.html 7. Paste the code from Meta AI 8. Tap Commit / Save</b></p>
-<p>If Meta AI code is too long, tell Meta AI: <b>"Make it shorter and simpler"</b> and it will rewrite it.</p>
-<p class="caption">Lesson 2.3 - Image</p>
-<div class="img-box"><img src="lesson-2-3.jpg" alt="Lesson 2.3"></div>
-<div class="task"><b>✅ TASK:</b> Create GitHub account, create index.html, paste your Meta AI code and save.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.4: FIX YOUR CODE WITH META AI</h3>
-<h3 class="orange">If It Has Error, Ask Meta AI Again</h3>
-<p>Sometimes code has small errors. You don't need to fix it yourself. Just copy the error and send it back to Meta AI.</p>
-<div class="formula"><b>IF YOU SEE ERROR, TELL META AI:</b><br><br>"This code is not working. Here is the error: [paste error]. Please fix the full code for me and give me the corrected index.html"</div>
-<p>Meta AI will fix it and give you new code. Copy the new code, go back to GitHub, edit index.html, paste and save again.</p>
-<p class="caption">Lesson 2.4 - Image</p>
-<div class="img-box"><img src="lesson-2-4.jpg" alt="Lesson 2.4"></div>
-<div class="task"><b>✅ TASK:</b> If your site has any problem, screenshot the error and ask Meta AI to fix it.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.5: VERCEL - PUT YOUR SITE ONLINE</h3>
-<h3 class="purple">Vercel = Your Shop Door</h3>
-<p>Vercel takes your code from GitHub and puts it on the internet for free. It gives you a link like <b>my-business.vercel.app</b></p>
-<p>Steps: <b>1. Go to vercel.com 2. Login with GitHub 3. Tap Add New → Project 4. Choose your repository my-first-website 5. Tap Deploy 6. Wait 1 minute — your link is ready!</b></p>
-<p>To update your site anytime: <b>Ask Meta AI for new change → Copy new code → Paste in GitHub → Vercel updates automatically.</b></p>
-<p class="caption">Lesson 2.5 - Image</p>
-<div class="img-box"><img src="lesson-2-5.jpg" alt="Lesson 2.5"></div>
-<div class="task"><b>✅ TASK:</b> Deploy your site on Vercel and copy your live link.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 2.6: PRACTICAL PROJECT</h3>
-<h3 class="orange">Build Your Business Website In 30 Minutes - With Meta AI</h3>
-<p>Step 1: Tell Meta AI your business name, what you sell, your prices, your WhatsApp number<br>Step 2: Copy the code Meta AI gives you<br>Step 3: Paste it in GitHub as index.html and Save<br>Step 4: Connect GitHub to Vercel and Tap Deploy<br>Step 5: Copy your live link<br>Step 6: Post link on WhatsApp Status / Instagram</p>
-<p class="caption">Lesson 2.6 - Image</p>
-<div class="img-box"><img src="lesson-2-6.jpg" alt="Lesson 2.6"></div>
-</div>
-
-<div class="card">
-<h3>✅ MODULE 2 CHECKLIST</h3>
-<p>[ ] I asked Meta AI to write my website code<br>[ ] I pasted the code in GitHub as index.html<br>[ ] I deployed on Vercel<br>[ ] My site is live<br>[ ] I shared my link</p>
-<button class="btn" onclick="markDone('m2')">I FINISHED MODULE 2 ✓</button>
-<button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-</div>
-</div>
-
-<!-- MODULE 3 -->
 <div class="module-head" onclick="openModule('m3')"><h2>🗄️ MODULE 3: Supabase Database + Secure Your Code</h2><span>›</span></div>
 <div id="m3" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-
-<div class="card">
-<h2>MODULE 3: <span class="blue">SUPABASE DATABASE</span> + <span class="orange">SECURE YOUR CODE</span></h2>
-<p>Welcome to Module 3. Your website can now <b>save</b> things — customer names, orders, messages. You will NOT write database code yourself. <b>Meta AI will write it for you.</b></p>
-<div class="tip"><b>💡 The Secret:</b> Meta AI = Your Coder. Supabase = Your Store Room For Data. Secure Code = Lock Your Keys.</div>
+<div class="card"><h2>MODULE 3: <span class="blue">SUPABASE DATABASE</span> + <span class="orange">SECURE YOUR CODE</span></h2><p>Welcome to Module 3. Your website can now <b>save</b> things — customer names, orders, messages. You will NOT write database code yourself. <b>Meta AI will write it for you.</b></p><div class="tip"><b>💡 The Secret:</b> Meta AI = Your Coder. Supabase = Your Store Room For Data. Secure Code = Lock Your Keys.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 3.1: WHAT IS A DATABASE?</h3><h3 class="orange">Your Notebook That Never Gets Lost</h3><p>A database is like a notebook that saves everything automatically. When a customer fills your form, their name, order and WhatsApp number are saved — even if you close your phone.</p><p>Your website in Module 2 could only <b>show</b> things. Now with a database, it can <b>save</b> things.</p><p>Examples: <b>Orders, Customer List, Messages, Prices</b></p><div class="tip"><b>💡 Key Rule:</b> No database = No saving. With database = Your business remembers everything.</div><p class="caption">Lesson 3.1 - Image</p><div class="img-box"><img src="lesson-3-1.jpg" alt="Lesson 3.1"></div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 3.2: SUPABASE - YOUR FREE DATABASE</h3><h3 class="orange">Supabase = Free Store Room For Your Data</h3><p>Supabase is a free website that keeps your data safely, like GitHub keeps your code.</p><p>Steps: <b>1. Go to supabase.com 2. Create free account 3. Tap New Project 4. Name it my-business 5. Tap Table Editor → New Table → Name it orders</b></p><p>Your table needs columns: <b>name, whatsapp, product, price, date</b></p><p class="caption">Lesson 3.2 - Image</p><div class="img-box"><img src="lesson-3-2.jpg" alt="Lesson 3.2"></div><div class="task"><b>✅ TASK:</b> Create Supabase account and create your first table called orders.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 3.3: ASK META AI TO CONNECT YOUR WEBSITE TO SUPABASE</h3><h3 class="orange">Tell Meta AI Exactly What You Want To Save</h3><p>You don't write database code. Tell Meta AI what you want to save.</p><p>Open WhatsApp → Tap Meta AI → Copy this prompt:</p><div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Connect my baking business website to Supabase. When a customer fills the order form with name, WhatsApp number, product and price, save it to a Supabase table called orders. Give me the full simple code to paste in my website. Keep it simple for phone."</div><p>Meta AI will give you the code. Copy it all.</p><p class="caption">Lesson 3.3 - Image</p><div class="img-box"><img src="lesson-3-3.jpg" alt="Lesson 3.3"></div><div class="task"><b>✅ TASK:</b> Ask Meta AI to write your Supabase connection code for YOUR business.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 3.4: SECURE YOUR CODE - HIDE YOUR KEYS</h3><h3 class="purple">Never Share Your Secret Keys</h3><p>Supabase gives you 2 keys: <b>URL + Anon Key</b>. Think of them like your house keys.</p><p><b>NEVER do this:</b> Post your keys on WhatsApp Status, Instagram, or send to strangers. If someone has your keys, they can see your customers.</p><p><b>ALWAYS do this:</b> Ask Meta AI to secure your code.</p><div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Check my website code and hide my Supabase keys safely. Show me how to keep my keys private and use environment variables. Give me the corrected safe code."</div><p>Meta AI will rewrite your code in a safe way. Replace your old code with the safe one in GitHub.</p><p class="caption">Lesson 3.4 - Image</p><div class="img-box"><img src="lesson-3-4.jpg" alt="Lesson 3.4"></div><div class="task"><b>✅ TASK:</b> Ask Meta AI: "Is my code safe? Hide my Supabase keys for me."</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 3.5: TEST IT - SAVE YOUR FIRST ORDER</h3><h3 class="orange">Fill The Form Like A Customer</h3><p>Now test your website like a customer:</p><p>Steps: <b>1. Open your live Vercel link 2. Fill the order form with your own name and test order 3. Tap Submit 4. Go to Supabase → Table Editor → orders → You should see your order saved!</b></p><p>If it does NOT save, copy the error and tell Meta AI: <b>"My order is not saving in Supabase. Here is the error: [paste error]. Fix the code for me."</b></p><p class="caption">Lesson 3.5 - Image</p><div class="img-box"><img src="lesson-3-5.jpg" alt="Lesson 3.5"></div><div class="task"><b>✅ TASK:</b> Save your first test order today and check it in Supabase.</div></div>
+<div class="card"><h3 style="color:#2563EB">LESSON 3.6: PRACTICAL PROJECT</h3><h3 class="orange">Build A Website That Saves Orders In 30 Minutes</h3><p>Step 1: Create Supabase project + table called orders<br>Step 2: Tell Meta AI what you want to save<br>Step 3: Copy Meta AI code → Paste in GitHub → Deploy on Vercel<br>Step 4: Ask Meta AI to secure your keys<br>Step 5: Test by filling your own order form<br>Step 6: Check Supabase — your order is saved!</p><p class="caption">Lesson 3.6 - Image</p><div class="img-box"><img src="lesson-3-6.jpg" alt="Lesson 3.6"></div></div>
+<div class="card"><h3>✅ MODULE 3 CHECKLIST</h3><p>[ ] I created Supabase project + orders table<br>[ ] Meta AI wrote my connection code<br>[ ] I pasted it in GitHub and deployed<br>[ ] I secured my keys with Meta AI<br>[ ] I saved my first test order</p><button class="btn" onclick="markDone('m3')">I FINISHED MODULE 3 ✓</button><button class="back" onclick="closeAll()">← BACK TO MODULES</button></div>
 </div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.1: WHAT IS A DATABASE?</h3>
-<h3 class="orange">Your Notebook That Never Gets Lost</h3>
-<p>A database is like a notebook that saves everything automatically. When a customer fills your form, their name, order and WhatsApp number are saved — even if you close your phone.</p>
-<p>Your website in Module 2 could only <b>show</b> things. Now with a database, it can <b>save</b> things.</p>
-<p>Examples: <b>Orders, Customer List, Messages, Prices</b></p>
-<div class="tip"><b>💡 Key Rule:</b> No database = No saving. With database = Your business remembers everything.</div>
-<p class="caption">Lesson 3.1 - Image</p>
-<div class="img-box"><img src="lesson-3-1.jpg" alt="Lesson 3.1"></div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.2: SUPABASE - YOUR FREE DATABASE</h3>
-<h3 class="orange">Supabase = Free Store Room For Your Data</h3>
-<p>Supabase is a free website that keeps your data safely, like GitHub keeps your code.</p>
-<p>Steps: <b>1. Go to supabase.com 2. Create free account 3. Tap New Project 4. Name it my-business 5. Tap Table Editor → New Table → Name it orders</b></p>
-<p>Your table needs columns: <b>name, whatsapp, product, price, date</b></p>
-<p class="caption">Lesson 3.2 - Image</p>
-<div class="img-box"><img src="lesson-3-2.jpg" alt="Lesson 3.2"></div>
-<div class="task"><b>✅ TASK:</b> Create Supabase account and create your first table called orders.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.3: ASK META AI TO CONNECT YOUR WEBSITE TO SUPABASE</h3>
-<h3 class="orange">Tell Meta AI Exactly What You Want To Save</h3>
-<p>You don't write database code. Tell Meta AI what you want to save.</p>
-<p>Open WhatsApp → Tap Meta AI → Copy this prompt:</p>
-<div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Connect my baking business website to Supabase. When a customer fills the order form with name, WhatsApp number, product and price, save it to a Supabase table called orders. Give me the full simple code to paste in my website. Keep it simple for phone."</div>
-<p>Meta AI will give you the code. Copy it all.</p>
-<p class="caption">Lesson 3.3 - Image</p>
-<div class="img-box"><img src="lesson-3-3.jpg" alt="Lesson 3.3"></div>
-<div class="task"><b>✅ TASK:</b> Ask Meta AI to write your Supabase connection code for YOUR business.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.4: SECURE YOUR CODE - HIDE YOUR KEYS</h3>
-<h3 class="purple">Never Share Your Secret Keys</h3>
-<p>Supabase gives you 2 keys: <b>URL + Anon Key</b>. Think of them like your house keys.</p>
-<p><b>NEVER do this:</b> Post your keys on WhatsApp Status, Instagram, or send to strangers. If someone has your keys, they can see your customers.</p>
-<p><b>ALWAYS do this:</b> Ask Meta AI to secure your code.</p>
-<div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Check my website code and hide my Supabase keys safely. Show me how to keep my keys private and use environment variables. Give me the corrected safe code."</div>
-<p>Meta AI will rewrite your code in a safe way. Replace your old code with the safe one in GitHub.</p>
-<p class="caption">Lesson 3.4 - Image</p>
-<div class="img-box"><img src="lesson-3-4.jpg" alt="Lesson 3.4"></div>
-<div class="task"><b>✅ TASK:</b> Ask Meta AI: "Is my code safe? Hide my Supabase keys for me."</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.5: TEST IT - SAVE YOUR FIRST ORDER</h3>
-<h3 class="orange">Fill The Form Like A Customer</h3>
-<p>Now test your website like a customer:</p>
-<p>Steps: <b>1. Open your live Vercel link 2. Fill the order form with your own name and test order 3. Tap Submit 4. Go to Supabase → Table Editor → orders → You should see your order saved!</b></p>
-<p>If it does NOT save, copy the error and tell Meta AI: <b>"My order is not saving in Supabase. Here is the error: [paste error]. Fix the code for me."</b></p>
-<p class="caption">Lesson 3.5 - Image</p>
-<div class="img-box"><img src="lesson-3-5.jpg" alt="Lesson 3.5"></div>
-<div class="task"><b>✅ TASK:</b> Save your first test order today and check it in Supabase.</div>
-</div>
-
-<div class="card">
-<h3 style="color:#2563EB">LESSON 3.6: PRACTICAL PROJECT</h3>
-<h3 class="orange">Build A Website That Saves Orders In 30 Minutes</h3>
-<p>Step 1: Create Supabase project + table called orders<br>Step 2: Tell Meta AI what you want to save<br>Step 3: Copy Meta AI code → Paste in GitHub → Deploy on Vercel<br>Step 4: Ask Meta AI to secure your keys<br>Step 5: Test by filling your own order form<br>Step 6: Check Supabase — your order is saved!</p>
-<p class="caption">Lesson 3.6 - Image</p>
-<div class="img-box"><img src="lesson-3-6.jpg" alt="Lesson 3.6"></div>
-</div>
-
-<div class="card">
-<h3>✅ MODULE 3 CHECKLIST</h3>
-<p>[ ] I created Supabase project + orders table<br>[ ] Meta AI wrote my connection code<br>[ ] I pasted it in GitHub and deployed<br>[ ] I secured my keys with Meta AI<br>[ ] I saved my first test order</p>
-<button class="btn" onclick="markDone('m3')">I FINISHED MODULE 3 ✓</button>
-<button class="back" onclick="closeAll()">← BACK TO MODULES</button>
-</div>
-</div>
-
-<!-- MODULE 4 -->
 <div class="module-head" onclick="openModule('m4')"><h2>💰 MODULE 4: How To Earn Online With AI</h2><span>›</span></div>
 <div id="m4" class="module-content">
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
 
-<div class="card">
-<h2>MODULE 4: <span class="blue">HOW TO EARN</span> <span class="orange">ONLINE WITH AI</span></h2>
-<p>Welcome to Module 4. You already know how to build websites with Meta AI. Now you will turn that skill into money. <b>You don't need capital. You need one client.</b></p>
-<div class="tip"><b>💡 The Secret:</b> Meta AI builds. You sell. Your phone is your office.</div>
-</div>
+<div class="card"><h2>MODULE 4: <span class="blue">HOW TO EARN</span> <span class="orange">ONLINE WITH AI</span></h2><p>Welcome to Module 4. You already know how to build websites with Meta AI. Now you will turn that skill into money. <b>You don't need capital. You need one client.</b></p><div class="tip"><b>💡 The Secret:</b> Meta AI builds. You sell. Your phone is your office.</div></div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.1: 5 WAYS TO EARN WITH WHAT YOU LEARNED</h3>
-<h3 class="orange">You Already Have A Skill People Pay For</h3>
-<p><b>1. Build Websites For Local Businesses</b> - Bakery, hair shop, fashion shop<br><b>2. Manage Social Media</b> - Use AI to write captions + design flyers<br><b>3. Sell Flyers & Logos</b> - Use Canva + Meta AI<br><b>4. Write For Businesses</b> - Use Meta AI to write CVs, bios, captions<br><b>5. Teach Others</b> - Teach what you learned in this course</p>
-<p>Start with <b>Number 1</b> — it pays the most.</p>
-<div class="tip"><b>💡 Key Rule:</b> Don't wait till you are perfect. Start with what you know now.</div>
-<p class="caption">Lesson 4.1 - Image</p>
-<div class="img-box"><img src="lesson-4-1.jpg" alt="Lesson 4.1"></div>
-</div>
+<div class="card"><h3 style="color:#2563EB">LESSON 4.1: 5 WAYS TO EARN WITH WHAT YOU LEARNED</h3><h3 class="orange">You Already Have A Skill People Pay For</h3><p><b>1. Build Websites For Local Businesses</b> - Bakery, hair shop, fashion shop<br><b>2. Manage Social Media</b> - Use AI to write captions + design flyers<br><b>3. Sell Flyers & Logos</b> - Use Canva + Meta AI<br><b>4. Write For Businesses</b> - Use Meta AI to write CVs, bios, captions<br><b>5. Teach Others</b> - Teach what you learned in this course</p><p>Start with <b>Number 1</b> — it pays the most.</p><div class="tip"><b>💡 Key Rule:</b> Don't wait till you are perfect. Start with what you know now.</div><p class="caption">Lesson 4.1 - Image</p><div class="img-box"><img src="lesson-4-1.jpg" alt="Lesson 4.1"></div></div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.2: ASK META AI FOR YOUR PRICE LIST</h3>
-<h3 class="orange">Don't Guess Your Price - Ask Meta AI</h3>
-<p>Many beginners charge too low because they are shy. Let Meta AI help you set a fair price.</p>
-<div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"I build simple websites for small businesses in Nigeria using AI. I am a beginner. Give me a simple price list: 1. Simple 1-page website 2. Website with order form 3. Monthly maintenance. Give fair beginner prices in Naira."</div>
-<p>Meta AI will give you packages. Use them. Don't change them because you are scared.</p>
-<p class="caption">Lesson 4.2 - Image</p>
-<div class="img-box"><img src="lesson-4-2.jpg" alt="Lesson 4.2"></div>
-<div class="task"><b>✅ TASK:</b> Ask Meta AI for your price list today. Screenshot it and save it.</div>
-</div>
+<div class="card"><h3 style="color:#2563EB">LESSON 4.2: ASK META AI FOR YOUR PRICE LIST</h3><h3 class="orange">Don't Guess Your Price - Ask Meta AI</h3><p>Many beginners charge too low because they are shy. Let Meta AI help you set a fair price.</p><div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"I build simple websites for small businesses in Nigeria using AI. I am a beginner. Give me a simple price list: 1. Simple 1-page website 2. Website with order form 3. Monthly maintenance. Give fair beginner prices in Naira."</div><p>Meta AI will give you packages. Use them. Don't change them because you are scared.</p><p class="caption">Lesson 4.2 - Image</p><div class="img-box"><img src="lesson-4-2.jpg" alt="Lesson 4.2"></div><div class="task"><b>✅ TASK:</b> Ask Meta AI for your price list today. Screenshot it and save it.</div></div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.3: FIND YOUR FIRST CLIENT - PITCH ON WHATSAPP</h3>
-<h3 class="purple">Your First Client Is In Your Phone Already</h3>
-<p>Your first client is not far. It is the bakery, hair shop, or boutique near you that has no website.</p>
-<p>Use this Meta AI pitch — copy and change the name:</p>
-<div class="formula"><b>COPY THIS PITCH TO WHATSAPP:</b><br><br>"Hello [Name], I saw your business on Instagram and I love your work. I help small businesses get more customers with a simple website + WhatsApp order button. I can build yours in 3 days. Can I send you a sample? My price starts from [Your Price]."</div>
-<p>Send to <b>10 businesses today</b>. Even if 9 say no, 1 will say yes — and that is your start.</p>
-<p class="caption">Lesson 4.3 - Image</p>
-<div class="img-box"><img src="lesson-4-3.jpg" alt="Lesson 4.3"></div>
-<div class="task"><b>✅ TASK:</b> Send this pitch to 10 local businesses on WhatsApp today.</div>
-</div>
+<div class="card"><h3 style="color:#2563EB">LESSON 4.3: FIND YOUR FIRST CLIENT - PITCH ON WHATSAPP</h3><h3 class="purple">Your First Client Is In Your Phone Already</h3><p>Your first client is not far. It is the bakery, hair shop, or boutique near you that has no website.</p><p>Use this Meta AI pitch — copy and change the name:</p><div class="formula"><b>COPY THIS PITCH TO WHATSAPP:</b><br><br>"Hello [Name], I saw your business on Instagram and I love your work. I help small businesses get more customers with a simple website + WhatsApp order button. I can build yours in 3 days. Can I send you a sample? My price starts from [Your Price]."</div><p>Send to <b>10 businesses today</b>. Even if 9 say no, 1 will say yes — and that is your start.</p><p class="caption">Lesson 4.3 - Image</p><div class="img-box"><img src="lesson-4-3.jpg" alt="Lesson 4.3"></div><div class="task"><b>✅ TASK:</b> Send this pitch to 10 local businesses on WhatsApp today.</div></div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.4: SHOW YOUR WORK - PORTFOLIO ON INSTAGRAM / TIKTOK</h3>
-<h3 class="orange">People Buy What They See</h3>
-<p>Post your websites. Don't hide your work.</p>
-<p>Steps: <b>1. Post your own website link in bio 2. Post before / after: "This bakery had no website, now they have one" 3. Ask Meta AI to write your caption 4. Post 3 times per week</b></p>
-<div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Write a short Instagram caption for my portfolio post. I built a website for a bakery in Ilorin. Make it exciting, simple English, with call to action to DM me for a website."</div>
-<p class="caption">Lesson 4.4 - Image</p>
-<div class="img-box"><img src="lesson-4-4.jpg" alt="Lesson 4.4"></div>
-<div class="task"><b>✅ TASK:</b> Post your Module 2 website on Instagram / TikTok today with a Meta AI caption.</div>
-</div>
+<div class="card"><h3 style="color:#2563EB">LESSON 4.4: SHOW YOUR WORK - PORTFOLIO ON INSTAGRAM / TIKTOK</h3><h3 class="orange">People Buy What They See</h3><p>Post your websites. Don't hide your work.</p><p>Steps: <b>1. Post your own website link in bio 2. Post before / after: "This bakery had no website, now they have one" 3. Ask Meta AI to write your caption 4. Post 3 times per week</b></p><div class="formula"><b>COPY THIS PROMPT TO META AI:</b><br><br>"Write a short Instagram caption for my portfolio post. I built a website for a bakery in Ilorin. Make it exciting, simple English, with call to action to DM me for a website."</div><p class="caption">Lesson 4.4 - Image</p><div class="img-box"><img src="lesson-4-4.jpg" alt="Lesson 4.4"></div><div class="task"><b>✅ TASK:</b> Post your Module 2 website on Instagram / TikTok today with a Meta AI caption.</div></div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.5: GET PAID - HOW TO COLLECT MONEY SAFELY</h3>
-<h3 class="purple">Always Collect Before You Start</h3>
-<p><b>Golden Rule: Collect 50% before you start, 50% when you deliver.</b> Never build for free and hope they pay.</p>
-<p>Steps: <b>1. Agree price on WhatsApp 2. Ask for 50% deposit by bank transfer / Opay / Palmpay 3. Build website 4. Send preview link 5. Collect balance 6. Send final live link</b></p>
-<p>If they say "do it first, I will pay later" — say: <b>"I take 50% deposit to start, like every professional."</b></p>
-<p class="caption">Lesson 4.5 - Image</p>
-<div class="img-box"><img src="lesson-4-5.jpg" alt="Lesson 4.5"></div>
-<div class="task"><b>✅ TASK:</b> Write your payment rule in your WhatsApp bio: "50% deposit to start."</div>
-</div>
+<div class="card"><h3 style="color:#2563EB">LESSON 4.5: GET PAID - HOW TO COLLECT MONEY SAFELY</h3><h3 class="purple">Always Collect Before You Start</h3><p><b>Golden Rule: Collect 50% before you start, 50% when you deliver.</b> Never build for free and hope they pay.</p><p>Steps: <b>1. Agree price on WhatsApp 2. Ask for 50% deposit by bank transfer / Opay / Palmpay 3. Build website 4. Send preview link 5. Collect balance 6. Send final live link</b></p><p>If they say "do it first, I will pay later" — say: <b>"I take 50% deposit to start, like every professional."</b></p><p class="caption">Lesson 4.5 - Image</p><div class="img-box"><img src="lesson-4-5.jpg" alt="Lesson 4.5"></div><div class="task"><b>✅ TASK:</b> Write your payment rule in your WhatsApp bio: "50% deposit to start."</div></div>
 
-<div class="card">
-<h3 style="color:#2563EB">LESSON 4.6: PRACTICAL PROJECT - GET YOUR FIRST CLIENT IN 7 DAYS</h3>
-<h3 class="orange">Your 7-Day Challenge</h3>
-<p>Day 1: Ask Meta AI for your price list<br>Day 2: Build your portfolio website (Module 2 + 3)<br>Day 3: Post your portfolio on WhatsApp Status + Instagram<br>Day 4: Send pitch to 10 businesses<br>Day 5: Follow up with those 10<br>Day 6: Close 1 client, collect 50% deposit<br>Day 7: Build their website with Meta AI + Deliver</p>
-<p class="caption">Lesson 4.6 - Image</p>
-<div class="img-box"><img src="lesson-4-6.jpg" alt="Lesson 4.6"></div>
-</div>
+<div class="card"><h3 style="color:#2563EB">LESSON 4.6: PRACTICAL PROJECT - GET YOUR FIRST CLIENT IN 7 DAYS</h3><h3 class="orange">Your 7-Day Challenge</h3><p>Day 1: Ask Meta AI for your price list<br>Day 2: Build your portfolio website (Module 2 + 3)<br>Day 3: Post your portfolio on WhatsApp Status + Instagram<br>Day 4: Send pitch to 10 businesses<br>Day 5: Follow up with those 10<br>Day 6: Close 1 client, collect 50% deposit<br>Day 7: Build their website with Meta AI + Deliver</p><p class="caption">Lesson 4.6 - Image</p><div class="img-box"><img src="lesson-4-6.jpg" alt="Lesson 4.6"></div></div>
 
 <div class="card">
 <h3>✅ MODULE 4 CHECKLIST + COURSE FINISH</h3>
 <p>[ ] I have my price list from Meta AI<br>[ ] I sent pitch to 10 businesses<br>[ ] I posted my portfolio<br>[ ] I collected my first deposit<br>[ ] I delivered my first client website</p>
 <p><b>🎓 CONGRATULATIONS! You finished SOKOTECH AI INSTITUTE!</b><br>You can now: Use AI, Build Websites, Save Data, And Earn Online — with only your phone.</p>
 <button class="btn" onclick="markDone('m4')">I FINISHED THE COURSE 🎓</button>
+
+<!-- CERTIFICATE SECTION -->
+<div style="margin-top:20px;border-top:2px dashed #E2E8F0;padding-top:16px">
+<h3>🏆 GET YOUR CERTIFICATE</h3>
+<p style="font-size:14px">Your name from registration will appear automatically. If name is empty, type it below.</p>
+<input id="certNameInput" placeholder="Your Full Name For Certificate">
+<button class="btn-gold" onclick="generateCertificate()">🎓 GENERATE MY CERTIFICATE</button>
+
+<div id="certWrap" class="cert-wrap">
+<div id="certPrint" class="cert">
+<p style="margin:0;font-size:13px;letter-spacing:2px">SOKOTECH AI INSTITUTE</p>
+<h1>🏆 Certificate of Completion</h1>
+<p style="font-size:14px">This certificate is proudly presented to</p>
+<h2 id="certName">Student Name</h2>
+<p class="for">For successfully completing</p>
+<p class="course">AI Automation & Utilization Training<br>Modules 1 - 4: AI Automation • Build Website With GitHub + Vercel • Supabase Database • How To Earn Online With AI</p>
+<p style="font-size:14px">Learn AI. Build. Earn.</p>
+<div class="date"><span id="certDate"></span><br><span id="certId"></span></div>
+<div class="sign">
+<div><b id="certSignName">Student</b><br>Student Signature</div>
+<div><b>Founder, SOKOTECH AI INSTITUTE</b><br>Authorized Signature</div>
+</div>
+</div>
+<button class="btn-dark no-print" onclick="printCertificate()">⬇️ SAVE AS PDF / PRINT</button>
+<p style="font-size:12px;text-align:center;color:#64748B">Tap SAVE AS PDF / PRINT → In print page, choose Destination: <b>Save as PDF</b> → Save. Then you can print it later.</p>
+</div>
+</div>
+<!-- END CERTIFICATE -->
+
 <button class="back" onclick="closeAll()">← BACK TO MODULES</button>
 </div>
 </div>
@@ -377,6 +165,28 @@ p{line-height:1.7;font-size:15.5px}
 function openModule(id){ closeAll(); document.getElementById(id).classList.add('active'); document.getElementById(id).scrollIntoView({behavior:'smooth'}); var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='none'); }
 function closeAll(){ var contents=document.querySelectorAll('.module-content'); contents.forEach(c=>c.classList.remove('active')); var heads=document.querySelectorAll('.module-head'); heads.forEach(h=>h.style.display='flex'); window.scrollTo({top:0,behavior:'smooth'}); }
 function markDone(id){ alert('Well done! Module completed. Tap BACK to choose next module.'); closeAll(); }
+function generateCertificate(){
+  var savedName = localStorage.getItem('sokotech_name') || '';
+  var inputName = document.getElementById('certNameInput').value.trim();
+  var name = inputName || savedName;
+  if(!name){ alert('Please type your full name for certificate'); return; }
+  localStorage.setItem('sokotech_name', name);
+  document.getElementById('certName').innerText = name;
+  document.getElementById('certSignName').innerText = name;
+  var today = new Date();
+  var dateStr = today.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('certDate').innerText = 'Date: ' + dateStr;
+  var id = 'SOKO-' + Math.floor(1000 + Math.random()*9000) + '-' + today.getFullYear();
+  document.getElementById('certId').innerText = 'Certificate ID: ' + id;
+  document.getElementById('certWrap').style.display = 'block';
+  document.getElementById('certWrap').scrollIntoView({behavior:'smooth'});
+}
+function printCertificate(){ window.print(); }
+// Auto-fill name if they registered before
+window.onload = function(){
+  var saved = localStorage.getItem('sokotech_name');
+  if(saved){ document.getElementById('certNameInput').value = saved; }
+}
 </script>
 </body>
 </html>
