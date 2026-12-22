@@ -440,9 +440,9 @@ p{line-height:1.7;font-size:15.5px}
 </div>
 <div class="cert-address">3rd Floor, Mary Plaza, Ganaja Roundabout, Ganaja, Lokoja<br>SOKOTECH AI INSTITUTE</div>
 </div>
-<button id="pdfBtn" class="btn-dark" onclick="downloadCertPDF()">⬇️ DOWNLOAD AS PDF — Direct, No Printer</button>
+<button id="pdfBtn" class="btn-dark" onclick="downloadCertPDF()">⬇️ DOWNLOAD AS PDF</button>
 <button class="btn-gold" onclick="downloadCertImage()">🖼️ SAVE AS IMAGE / JPEG</button>
-<p style="font-size:12px;text-align:center;color:#64748B">Tap DOWNLOAD AS PDF → PDF will download directly to your phone. No printer screen. Then you can print it at any business centre.</p>
+<p style="font-size:12px;text-align:center;color:#64748B">Tap DOWNLOAD AS PDF to download PDF directly. Or tap SAVE AS IMAGE to download JPEG picture to print later.</p>
 </div>
 </div>
 <!-- END CERTIFICATE -->
@@ -568,8 +568,8 @@ function downloadCertPDF(){
     pdf.addImage(imgData, 'JPEG', x, y, imgW, imgH);
     var name = (localStorage.getItem('sokotech_name') || 'Student').replace(/\s+/g,'-');
     pdf.save('SOKOTECH-Certificate-' + name + '.pdf');
-    btn.innerText='⬇️ DOWNLOAD AS PDF — Direct, No Printer';
-  }).catch(function(){ btn.innerText='⬇️ DOWNLOAD AS PDF — Direct, No Printer'; alert('PDF failed, please tap SAVE AS IMAGE instead.'); });
+    btn.innerText='⬇️ DOWNLOAD AS PDF';
+  }).catch(function(){ btn.innerText='⬇️ DOWNLOAD AS PDF'; alert('PDF failed, please tap SAVE AS IMAGE instead.'); });
 }
 function downloadCertImage(){
   html2canvas(document.getElementById('certPrint'), {scale:2, useCORS:true, backgroundColor:'#ffffff'}).then(function(canvas){
